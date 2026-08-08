@@ -1,58 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚀 CuanCerdas
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+CuanCerdas adalah aplikasi web **Robo-Advisor & Edukasi Finansial** modern yang dirancang khusus untuk Gen Z. Aplikasi ini membantu pengguna memahami profil risiko investasi mereka, memberikan rekomendasi alokasi aset yang sesuai, serta menyediakan simulasi portofolio investasi virtual tanpa risiko. Dilengkapi dengan modul edukasi, kuis interaktif, serta sistem gamifikasi (streaks & badges) untuk membuat belajar finansial menjadi lebih seru!
 
-## About Laravel
+## ✨ Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **🧠 Kuis Profil Risiko (Risk Profiling):** Mengetahui tingkat toleransi risiko pengguna (Konservatif, Moderat, Agresif) melalui kuis interaktif.
+- **📊 Rekomendasi Alokasi Aset:** Memberikan komposisi portofolio (Pasar Uang, Obligasi, Saham) berdasarkan profil risiko pengguna, divisualisasikan dengan Chart.js.
+- **📈 Simulasi Portofolio Virtual:** Pengguna dapat memasukkan modal awal dan melihat bagaimana nilai investasinya berkembang secara historis dengan data simulasi (NAV).
+- **📚 Modul Edukasi & Kuis Literasi:** Materi belajar investasi terstruktur (Markdown) yang diakhiri dengan kuis interaktif untuk menguji pemahaman.
+- **🏆 Gamifikasi (Streaks & Badges):** Mendorong kebiasaan belajar secara rutin dengan *login streaks* harian dan *badges* penghargaan saat menyelesaikan modul.
+- **🎨 Modern UI/UX:** Tampilan estetik dengan *glassmorphism*, animasi *staggered* (Alpine.js), *mesh gradients*, mode Gelap/Terang (Dark/Light mode), dan UI super responsif.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Aplikasi ini dibangun di atas arsitektur *Monolith* dengan performa tinggi:
 
-## Learning Laravel
+- **Framework:** [Laravel 13.x](https://laravel.com/)
+- **Frontend / Reaktivitas:** [Livewire 3.x (Volt)](https://livewire.laravel.com/) & [Alpine.js](https://alpinejs.dev/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) dengan Semantic Tokens System
+- **Database:** SQLite (Default, sangat mudah untuk lokal & showcase)
+- **Charts:** [Chart.js](https://www.chartjs.org/) via CDN
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ⚙️ Persyaratan Sistem
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **PHP:** >= 8.3
+- **Composer:** >= 2.0
+- **Node.js & NPM:** >= 18.x
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🚀 Cara Instalasi & Menjalankan (Local Development)
 
-## Agentic Development
+Ikuti langkah-langkah berikut untuk menjalankan CuanCerdas di komputer lokal kamu:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. **Clone Repository**
+   ```bash
+   git clone https://github.com/MasRizqi07/CuanCerdas.git
+   cd CuanCerdas
+   ```
 
-```bash
-composer require laravel/boost --dev
+2. **Install Dependensi PHP (Composer)**
+   ```bash
+   composer install
+   ```
 
-php artisan boost:install
-```
+3. **Install Dependensi Frontend (NPM)**
+   ```bash
+   npm install
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+4. **Konfigurasi Environment**
+   Gandakan file `.env.example` menjadi `.env`.
+   ```bash
+   cp .env.example .env
+   ```
+   Lalu *generate* *Application Key*:
+   ```bash
+   php artisan key:generate
+   ```
 
-## Contributing
+5. **Migrasi Database & Seeding**
+   Aplikasi ini sudah dilengkapi dengan data dummy lengkap (Historical NAV, Modul Edukasi, Kuis, dll).
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+6. **Jalankan Server Lokal**
+   Buka dua jendela terminal. Di terminal pertama, jalankan server Laravel:
+   ```bash
+   php artisan serve
+   ```
+   Di terminal kedua, jalankan Vite untuk *hot-reloading* aset CSS/JS:
+   ```bash
+   npm run dev
+   ```
 
-## Code of Conduct
+7. **Akses Aplikasi**
+   Buka browser kamu dan akses: [http://localhost:8000](http://localhost:8000)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 💡 Akun Demo / Testing
 
-## Security Vulnerabilities
+Setelah menjalankan `db:seed`, kamu dapat mendaftar dengan akun baru atau membuat akun sendiri melalui halaman `Register`. Karena ini menggunakan SQLite, *database file* akan tersimpan aman di `database/database.sqlite`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+*Dibuat dengan ❤️ untuk meningkatkan literasi finansial.*
