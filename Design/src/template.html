@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id" class="{{DARK_MODE_CLASS}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}} | CuanCerdas</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        },
+                        accent: {
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        },
+                        dark: {
+                            bg: '#09090b',
+                            surface: '#18181b',
+                            border: '#27272a'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-primary': '0 0 20px rgba(99, 102, 241, 0.3)',
+                        'glow-accent': '0 0 20px rgba(34, 197, 94, 0.3)',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass {
+            background: rgba(24, 24, 27, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass-card {
+            background: rgba(24, 24, 27, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(63, 63, 70, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+
+        /* Base Transitions */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-slate-100 font-sans antialiased selection:bg-primary-500 selection:text-white min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Background Ornaments -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary-500/10 dark:bg-primary-500/5 blur-[120px]"></div>
+        <div class="absolute top-[40%] -right-[10%] w-[40%] h-[40%] rounded-full bg-accent-500/10 dark:bg-accent-500/5 blur-[100px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass mx-4 mt-4 mb-2 rounded-2xl px-6 py-3 transition-all duration-300 shadow-sm border border-slate-200/50 dark:border-white/5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white shadow-glow-primary group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-rounded">lightbulb</span>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight">Cuan<span class="text-primary-600 dark:text-primary-400">Cerdas</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600 dark:text-slate-300">
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Portofolio</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Edukasi</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Leaderboard</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <button class="hidden md:block text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        Masuk
+                    </button>
+                    <button class="bg-primary-600 hover:bg-primary-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md hover:shadow-glow-primary transform hover:-translate-y-0.5">
+                        Daftar Gratis
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button class="md:hidden text-slate-600 dark:text-slate-300">
+                        <span class="material-symbols-rounded">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-grow pt-32 pb-16 px-4 md:px-8 max-w-7xl mx-auto w-full">
+        {{CONTENT}}
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white dark:bg-dark-surface border-t border-slate-200 dark:border-dark-border pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white">
+                            <span class="material-symbols-rounded text-sm">lightbulb</span>
+                        </div>
+                        <span class="font-display font-bold text-lg tracking-tight">Cuan<span class="text-primary-600 dark:text-primary-400">Cerdas</span></span>
+                    </a>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                        Platform edukasi dan simulasi investasi nomor satu untuk Gen-Z. Belajar cerdas, cuan mantap.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white mb-4">Produk</h4>
+                    <ul class="space-y-3 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Simulasi Portofolio</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Robo-Advisor</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Modul Edukasi</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Kuis Profil Risiko</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white mb-4">Perusahaan</h4>
+                    <ul class="space-y-3 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Karir</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Pusat Bantuan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white mb-4">Legal</h4>
+                    <ul class="space-y-3 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-dark-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    &copy; 2026 CuanCerdas. Hak Cipta Dilindungi.<br/>
+                    Terdaftar dan diawasi secara simulasi (untuk tujuan edukasi).
+                </p>
+                <div class="flex gap-4 text-slate-400">
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"><span class="material-symbols-rounded">share</span></a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"><span class="material-symbols-rounded">mail</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for interactive elements (optional) -->
+    <script>
+        // Simple scroll effect for navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const glass = navbar.querySelector('.glass');
+            if (window.scrollY > 10) {
+                glass.classList.add('py-2', 'shadow-md');
+                glass.classList.remove('py-3', 'mt-4');
+                glass.classList.add('mt-2');
+            } else {
+                glass.classList.remove('py-2', 'shadow-md');
+                glass.classList.add('py-3', 'mt-4');
+                glass.classList.remove('mt-2');
+            }
+        });
+    </script>
+</body>
+</html>

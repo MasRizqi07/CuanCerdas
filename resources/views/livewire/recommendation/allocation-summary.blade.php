@@ -1,111 +1,147 @@
 <div class="py-6 sm:py-12" x-data="{ show: false }" x-init="setTimeout(() => show = true, 50)">
-    <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         @if (!$hasData)
-            {{-- Error state: US-C1 AC2 --}}
-            <div class="p-8 rounded-3xl text-center glass transition-all duration-700 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'" style="box-shadow: var(--shadow-md);">
+            {{-- Error state --}}
+            <div class="p-8 rounded-3xl text-center glass transition-all duration-700 transform max-w-xl mx-auto" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'" style="box-shadow: var(--shadow-md);">
                 <div class="text-5xl mb-4">⚠️</div>
-                <p class="text-xl font-bold" style="color: var(--color-negative);">Rekomendasi belum tersedia</p>
-                <p class="mt-2 text-base font-medium" style="color: var(--color-text-secondary);">Data alokasi untuk profil lo belum dikonfigurasi. Hubungi tim support.</p>
+                <p class="text-xl font-bold text-red-600 dark:text-red-400">Rekomendasi belum tersedia</p>
+                <p class="mt-2 text-base font-medium text-slate-500 dark:text-slate-400">Data alokasi untuk profil lo belum dikonfigurasi. Hubungi tim support.</p>
             </div>
         @else
-            {{-- Profile Badge --}}
-            <div class="text-center mb-10 transition-all duration-700 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'">
-                <div class="inline-flex items-center px-6 py-2 rounded-full text-sm font-extrabold mb-6 shadow-sm uppercase tracking-wider"
-                     style="background-color: var(--color-brand-50); color: var(--color-interactive-primary); border: 1px solid var(--color-brand-200);">
-                    Profil Lo: {{ ucfirst($profileType) }}
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 transition-all duration-700 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-100 dark:bg-primary-900/50 text-primary-600 dark:text-primary-400 font-bold text-xs uppercase tracking-wider mb-3 shadow-inner">
+                        <span class="material-symbols-rounded text-[16px]">smart_toy</span>
+                        Robo-Advisor: Profil {{ ucfirst($profileType) }}
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Rekomendasi Portofolio 📊</h1>
+                    <p class="text-lg text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
+                        @if ($profileType === 'konservatif')
+                            Lo lebih nyaman dengan stabilitas. Alokasi ini fokus ke instrumen rendah risiko biar tidur lo nyenyak dan uang lo aman dari badai pasar.
+                        @elseif ($profileType === 'moderat')
+                            Lo cari keseimbangan antara aman dan cuan. Alokasi ini nyebar merata supaya portofolio lo stabil tapi tetap punya ruang buat tumbuh.
+                        @else
+                            Lo siap hadapi badai demi potensi cuan maksimal! Alokasi ini berat ke saham — fluktuasi besar, tapi return masa depannya bisa nendang.
+                        @endif
+                    </p>
                 </div>
-                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight" style="font-family: var(--font-heading); color: var(--color-text-primary);">
-                    Rekomendasi Alokasi Aset 📊
-                </h1>
-                <p class="text-lg font-medium max-w-2xl mx-auto leading-relaxed" style="color: var(--color-text-secondary);">
-                    @if ($profileType === 'konservatif')
-                        Lo lebih nyaman dengan stabilitas. Alokasi ini fokus ke instrumen rendah risiko biar tidur lo nyenyak dan uang lo aman dari badai pasar.
-                    @elseif ($profileType === 'moderat')
-                        Lo cari keseimbangan antara aman dan cuan. Alokasi ini nyebar merata supaya portofolio lo stabil tapi tetap punya ruang buat tumbuh.
-                    @else
-                        Lo siap hadapi badai demi potensi cuan maksimal! Alokasi ini berat ke saham — fluktuasi besar, tapi return masa depannya bisa nendang.
-                    @endif
-                </p>
+                
+                <div class="flex gap-3">
+                    <a href="{{ route('quiz.risk-profile') }}" wire:navigate class="px-6 py-3 rounded-xl font-bold text-slate-700 dark:text-slate-300 bg-white dark:bg-dark-surface border border-slate-200 dark:border-dark-border hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-2">
+                        <span class="material-symbols-rounded text-[20px]">refresh</span>
+                        Ulangi Kuis
+                    </a>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-                {{-- Left: Allocation Cards --}}
-                <div class="space-y-4 transition-all duration-700 delay-100 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'">
-                    @foreach ($allocations as $index => $allocation)
-                        @php $delay = ($index * 100) + 200; @endphp
-                        <div class="p-6 rounded-3xl flex items-center justify-between glass transition-all hover:scale-[1.02] hover:-translate-y-1" style="box-shadow: var(--shadow-md); transition-delay: {{ $delay }}ms;">
-                            <div class="flex items-center gap-4">
-                                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow-sm"
-                                     style="background-color: {{ $allocation['code'] === 'pasar_uang' ? 'var(--color-brand-50)' : ($allocation['code'] === 'obligasi' ? 'var(--color-growth-100)' : 'var(--color-risk-100)') }};">
-                                    @if ($allocation['code'] === 'pasar_uang') 🏦
-                                    @elseif ($allocation['code'] === 'obligasi') 📜
-                                    @else 📈
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Rekomendasi Alokasi -->
+                <div class="lg:col-span-2 space-y-6 transition-all duration-700 delay-100 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'">
+                    <div class="glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden">
+                        <h3 class="font-display font-bold text-xl mb-6 text-slate-900 dark:text-white">Target Alokasi Ideal</h3>
+                        
+                        <!-- Visual Bar -->
+                        <div class="w-full h-8 rounded-xl overflow-hidden flex mb-8 shadow-inner">
+                            @foreach ($allocations as $index => $allocation)
+                                @php
+                                    $bgColors = [
+                                        'bg-primary-500 shadow-glow-primary',
+                                        'bg-accent-500 shadow-glow-accent',
+                                        'bg-amber-500 shadow-glow-amber',
+                                        'bg-rose-500',
+                                        'bg-indigo-500'
+                                    ];
+                                    $bg = $bgColors[$index % count($bgColors)];
+                                @endphp
+                                <div class="{{ $bg }} h-full flex items-center justify-center text-xs font-bold text-white transition-all hover:brightness-110" style="width: {{ $allocation['percentage'] }}%">
+                                    @if($allocation['percentage'] > 10)
+                                        {{ $allocation['percentage'] }}%
                                     @endif
                                 </div>
-                                <div>
-                                    <p class="font-extrabold text-lg" style="color: var(--color-text-primary);">{{ $allocation['category'] }}</p>
-                                    <p class="text-sm font-medium mt-1" style="color: var(--color-text-secondary);">
-                                        @if ($allocation['code'] === 'pasar_uang') Risiko rendah, cair kapan aja
-                                        @elseif ($allocation['code'] === 'obligasi') Risiko menengah, kupon stabil
-                                        @else Risiko tinggi, potensi cuan besar
-                                        @endif
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="text-right pl-4">
-                                <p class="text-3xl font-extrabold tabular-nums" style="color: var(--color-interactive-primary); font-family: var(--font-heading);">
-                                    {{ $allocation['percentage'] }}%
-                                </p>
-                            </div>
+                            @endforeach
                         </div>
-                    @endforeach
-                </div>
 
-                {{-- Right: Pie Chart --}}
-                <div class="p-6 sm:p-8 rounded-3xl glass transition-all duration-700 delay-300 transform flex flex-col justify-center" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'" style="box-shadow: var(--shadow-lg);">
-                    <h2 class="text-xl font-bold mb-6 text-center" style="font-family: var(--font-heading); color: var(--color-text-primary);">
-                        Visualisasi Portofolio
-                    </h2>
-                    <div class="max-w-xs mx-auto w-full relative">
-                        <canvas id="allocationChart"></canvas>
-                        <!-- Center text for doughnut chart -->
-                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                            <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">Total</span>
-                            <span class="text-2xl font-extrabold text-gray-900">100%</span>
+                        <!-- Detail List -->
+                        <div class="space-y-4">
+                            @foreach ($allocations as $index => $allocation)
+                                @php
+                                    $colors = [
+                                        ['text' => 'text-primary-600 dark:text-primary-400', 'bg' => 'bg-primary-100 dark:bg-primary-900/30', 'icon' => 'trending_up'],
+                                        ['text' => 'text-accent-600 dark:text-accent-400', 'bg' => 'bg-accent-100 dark:bg-accent-900/30', 'icon' => 'pie_chart'],
+                                        ['text' => 'text-amber-600 dark:text-amber-400', 'bg' => 'bg-amber-100 dark:bg-amber-900/30', 'icon' => 'account_balance'],
+                                        ['text' => 'text-rose-600 dark:text-rose-400', 'bg' => 'bg-rose-100 dark:bg-rose-900/30', 'icon' => 'show_chart'],
+                                    ];
+                                    $c = $colors[$index % count($colors)];
+                                @endphp
+                                <div class="flex items-center justify-between p-4 rounded-2xl bg-white/50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50 hover:bg-white dark:hover:bg-slate-800 transition-colors group">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 rounded-xl {{ $c['bg'] }} flex items-center justify-center {{ $c['text'] }} transition-transform group-hover:scale-110">
+                                            <span class="material-symbols-rounded">{{ $c['icon'] }}</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-900 dark:text-white">{{ $allocation['category'] }}</h4>
+                                            <p class="text-sm text-slate-500 dark:text-slate-400">
+                                                @if ($allocation['code'] === 'pasar_uang') Risiko rendah, cair kapan aja
+                                                @elseif ($allocation['code'] === 'obligasi') Risiko menengah, kupon stabil
+                                                @else Risiko tinggi, potensi cuan besar
+                                                @endif
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right pl-4">
+                                        <span class="font-display font-bold text-xl sm:text-2xl {{ $c['text'] }}">{{ $allocation['percentage'] }}%</span>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
-            </div>
 
-            {{-- Action Buttons --}}
-            <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center transition-all duration-700 delay-500 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'">
-                <a href="{{ route('quiz.risk-profile') }}" wire:navigate
-                   class="px-8 py-4 rounded-2xl text-center font-bold transition-all hover:bg-brand-50"
-                   style="border: 2px solid var(--color-interactive-primary); color: var(--color-interactive-primary);">
-                    Ulangi Kuis
-                </a>
-                <a href="{{ route('simulation.start') }}" wire:navigate
-                   class="px-8 py-4 rounded-2xl text-center font-extrabold text-white transition-all hover:-translate-y-1 hover:scale-105"
-                   style="background-image: var(--gradient-brand); box-shadow: var(--shadow-glow-brand);">
-                    Mulai Simulasi Portofolio →
-                </a>
+                <!-- Prediksi & AI Insight -->
+                <div class="lg:col-span-1 space-y-6 transition-all duration-700 delay-200 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'">
+                    <!-- Insight Card -->
+                    <div class="glass-card p-6 rounded-3xl bg-gradient-to-br from-primary-600 to-primary-900 text-white relative overflow-hidden shadow-lg shadow-primary-500/20 hover:shadow-primary-500/30 transition-shadow">
+                        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                        <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-2">
+                            <span class="material-symbols-rounded">auto_awesome</span>
+                            AI Insight
+                        </h3>
+                        <p class="text-primary-100 text-sm leading-relaxed mb-6">
+                            Berdasarkan tren pasar historis, portofolio ini cocok untuk mengalahkan inflasi tanpa membuatmu panik saat pasar turun. Siap untuk simulasi nyata?
+                        </p>
+                        
+                        <a href="{{ route('simulation.start') }}" wire:navigate class="w-full inline-flex items-center justify-center px-6 py-3 rounded-xl font-bold text-primary-900 bg-white hover:bg-primary-50 transition-colors shadow-sm gap-2 group">
+                            Mulai Simulasi
+                            <span class="material-symbols-rounded text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Chart fallback (optional visualizer) -->
+                    <div class="glass-card p-6 rounded-3xl hidden md:block">
+                        <h3 class="font-bold text-slate-900 dark:text-white mb-4 text-center">Distribusi Visual</h3>
+                        <div class="relative w-full max-w-[200px] mx-auto aspect-square">
+                            <canvas id="allocationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             {{-- Chart.js --}}
             <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script>
                 document.addEventListener('livewire:initialized', () => {
-                    const ctx = document.getElementById('allocationChart').getContext('2d');
+                    const ctx = document.getElementById('allocationChart')?.getContext('2d');
+                    if(!ctx) return;
                     const style = getComputedStyle(document.documentElement);
 
                     // Grab tokens
                     const brandColor = style.getPropertyValue('--color-brand-500').trim() || '#6366f1';
-                    const growthColor = style.getPropertyValue('--color-growth-500').trim() || '#10b981';
-                    const riskColor = style.getPropertyValue('--color-risk-500').trim() || '#f43f5e';
+                    const growthColor = style.getPropertyValue('--color-growth-500').trim() || '#22c55e';
+                    const riskColor = style.getPropertyValue('--color-risk-500').trim() || '#f59e0b';
                     const textColor = style.getPropertyValue('--color-text-primary').trim() || '#0f172a';
 
-                    // Ensure font is loaded for chart
-                    Chart.defaults.font.family = "'Inter', sans-serif";
+                    Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
                     Chart.defaults.color = textColor;
 
                     new Chart(ctx, {
@@ -118,30 +154,27 @@
                                     brandColor,
                                     growthColor,
                                     riskColor,
+                                    '#f43f5e',
+                                    '#8b5cf6'
                                 ],
                                 borderWidth: 0,
-                                hoverOffset: 12,
-                                borderRadius: 4, // Modern rounded slices
+                                hoverOffset: 4,
+                                borderRadius: 4,
                             }]
                         },
                         options: {
                             responsive: true,
-                            cutout: '70%', // Make it a thin ring
+                            maintainAspectRatio: true,
+                            cutout: '75%',
                             plugins: {
                                 legend: {
-                                    position: 'bottom',
-                                    labels: {
-                                        padding: 24,
-                                        usePointStyle: true,
-                                        pointStyle: 'circle',
-                                        font: { size: 13, weight: 'bold' }
-                                    }
+                                    display: false
                                 },
                                 tooltip: {
                                     backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                                    titleFont: { size: 14, weight: 'bold', family: 'Plus Jakarta Sans' },
-                                    bodyFont: { size: 14 },
-                                    padding: 12,
+                                    titleFont: { size: 12, weight: 'bold' },
+                                    bodyFont: { size: 12 },
+                                    padding: 8,
                                     cornerRadius: 8,
                                     callbacks: {
                                         label: function(context) {
@@ -154,17 +187,6 @@
                     });
                 });
             </script>
-
-            {{-- sr-only data table for accessibility --}}
-            <table class="sr-only">
-                <caption>Alokasi aset rekomendasi profil {{ ucfirst($profileType) }}</caption>
-                <thead><tr><th>Kategori Aset</th><th>Persentase</th></tr></thead>
-                <tbody>
-                    @foreach ($allocations as $a)
-                        <tr><td>{{ $a['category'] }}</td><td>{{ $a['percentage'] }}%</td></tr>
-                    @endforeach
-                </tbody>
-            </table>
         @endif
     </div>
 </div>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CuanCerdas</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        },
+                        accent: {
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        },
+                        dark: {
+                            bg: '#09090b',
+                            surface: '#18181b',
+                            border: '#27272a'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-primary': '0 0 20px rgba(99, 102, 241, 0.3)',
+                        'glow-accent': '0 0 20px rgba(34, 197, 94, 0.3)',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass {
+            background: rgba(24, 24, 27, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass-card {
+            background: rgba(24, 24, 27, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(63, 63, 70, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+
+        /* Base Transitions */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-slate-100 font-sans antialiased selection:bg-primary-500 selection:text-white min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Background Ornaments -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary-500/10 dark:bg-primary-500/5 blur-[120px]"></div>
+        <div class="absolute top-[40%] -right-[10%] w-[40%] h-[40%] rounded-full bg-accent-500/10 dark:bg-accent-500/5 blur-[100px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass mx-4 mt-4 mb-2 rounded-2xl px-6 py-3 transition-all duration-300 shadow-sm border border-slate-200/50 dark:border-white/5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white shadow-glow-primary group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-rounded">lightbulb</span>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight">Cuan<span class="text-primary-600 dark:text-primary-400">Cerdas</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600 dark:text-slate-300">
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Portofolio</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Edukasi</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Leaderboard</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <button class="hidden md:block text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        Masuk
+                    </button>
+                    <button class="bg-primary-600 hover:bg-primary-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md hover:shadow-glow-primary transform hover:-translate-y-0.5">
+                        Daftar Gratis
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button class="md:hidden text-slate-600 dark:text-slate-300">
+                        <span class="material-symbols-rounded">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-grow pt-32 pb-16 px-4 md:px-8 max-w-7xl mx-auto w-full">
+        <!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 animate-fade-in-up">
+    <div>
+        <h1 class="font-display text-4xl font-bold mb-2">Portofolio Kamu</h1>
+        <p class="text-slate-500 dark:text-slate-400">Pantau perkembangan simulasi investasimu secara real-time.</p>
+    </div>
+    <div class="flex gap-3">
+        <button class="px-5 py-2.5 rounded-xl font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-dark-surface border border-slate-200 dark:border-dark-border hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-2">
+            <span class="material-symbols-rounded text-[20px]">download</span>
+            Laporan
+        </button>
+        <button class="px-5 py-2.5 rounded-xl font-bold text-white bg-primary-600 hover:bg-primary-500 transition-all shadow-md hover:shadow-glow-primary flex items-center gap-2">
+            <span class="material-symbols-rounded text-[20px]">add</span>
+            Top Up Virtual
+        </button>
+    </div>
+</div>
+
+<!-- Main Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+    <!-- Total Balance -->
+    <div class="md:col-span-2 glass-card p-8 rounded-3xl relative overflow-hidden group">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-primary-500/10 rounded-full blur-3xl group-hover:bg-primary-500/20 transition-colors"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div>
+                <p class="text-slate-500 dark:text-slate-400 font-semibold mb-2 flex items-center gap-2">
+                    TOTAL SALDO VIRTUAL
+                    <span class="material-symbols-rounded text-[16px] text-slate-400 cursor-help" title="Total nilai aset saat ini">info</span>
+                </p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+                    Rp 150.750.000
+                </h2>
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent-50 text-accent-600 dark:bg-accent-500/10 dark:text-accent-400 font-bold text-sm border border-accent-200 dark:border-accent-500/20">
+                        <span class="material-symbols-rounded text-[16px]">trending_up</span>
+                        +12.5%
+                    </span>
+                    <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">vs bulan lalu</span>
+                </div>
+            </div>
+            <!-- Mini Chart Mockup -->
+            <div class="w-full md:w-1/3 h-24 flex items-end gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                <div class="w-full bg-primary-200 dark:bg-primary-900/50 rounded-t-sm" style="height: 30%"></div>
+                <div class="w-full bg-primary-200 dark:bg-primary-900/50 rounded-t-sm" style="height: 45%"></div>
+                <div class="w-full bg-primary-300 dark:bg-primary-800/50 rounded-t-sm" style="height: 40%"></div>
+                <div class="w-full bg-primary-400 dark:bg-primary-700/50 rounded-t-sm" style="height: 65%"></div>
+                <div class="w-full bg-primary-500 dark:bg-primary-600/50 rounded-t-sm" style="height: 55%"></div>
+                <div class="w-full bg-primary-600 dark:bg-primary-500/80 rounded-t-sm" style="height: 80%"></div>
+                <div class="w-full bg-accent-500 rounded-t-sm relative shadow-[0_0_15px_rgba(34,197,94,0.4)]" style="height: 100%">
+                    <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rounded-full shadow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Target Kemajuan -->
+    <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+        <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center">
+                <span class="material-symbols-rounded">flag</span>
+            </div>
+            <button class="text-slate-400 hover:text-primary-600 transition-colors">
+                <span class="material-symbols-rounded">more_horiz</span>
+            </button>
+        </div>
+        <div>
+            <h3 class="font-display font-bold text-lg mb-1">Dana Pensiun Dini</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Target: Rp 500.000.000</p>
+            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+                <div class="h-full bg-gradient-to-r from-orange-400 to-orange-500 w-[30%] rounded-full relative">
+                    <div class="absolute top-0 right-0 bottom-0 left-0 bg-[linear-gradient(45deg,rgba(255,255,255,0.15)_25%,transparent_25%,transparent_50%,rgba(255,255,255,0.15)_50%,rgba(255,255,255,0.15)_75%,transparent_75%,transparent)] bg-[length:1rem_1rem] animate-[progress_1s_linear_infinite]"></div>
+                </div>
+            </div>
+            <div class="flex justify-between text-xs font-semibold">
+                <span class="text-orange-600 dark:text-orange-400">30% Tercapai</span>
+                <span class="text-slate-400">Sisa: Rp 349.250.000</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in-up" style="animation-delay: 0.2s;">
+    <!-- Asset Allocation -->
+    <div class="lg:col-span-2 glass-card p-8 rounded-3xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-display font-bold text-xl">Alokasi Aset</h3>
+            <button class="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">Lihat Detail</button>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-8 items-center">
+            <!-- Circular Chart Mockup -->
+            <div class="relative w-48 h-48 shrink-0">
+                <svg viewBox="0 0 100 100" class="w-full h-full transform -rotate-90 drop-shadow-md">
+                    <!-- Saham -->
+                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="#4f46e5" stroke-width="20" stroke-dasharray="251.2" stroke-dashoffset="100.48" class="hover:opacity-80 transition-opacity cursor-pointer"></circle> <!-- 60% -->
+                    <!-- Reksadana -->
+                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="#22c55e" stroke-width="20" stroke-dasharray="251.2" stroke-dashoffset="175.84" stroke-dashoffset-start="150.72" class="hover:opacity-80 transition-opacity cursor-pointer transform origin-center" style="transform: rotate(216deg);"></circle> <!-- 30% -->
+                    <!-- Obligasi -->
+                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="#f59e0b" stroke-width="20" stroke-dasharray="251.2" stroke-dashoffset="226.08" class="hover:opacity-80 transition-opacity cursor-pointer transform origin-center" style="transform: rotate(324deg);"></circle> <!-- 10% -->
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                    <span class="text-xs font-bold text-slate-400">Total</span>
+                    <span class="font-display font-bold text-lg">3 Aset</span>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="w-full space-y-4">
+                <div class="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full bg-primary-600 shadow-[0_0_10px_rgba(79,70,229,0.5)]"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Saham</p>
+                            <p class="text-xs text-slate-500">BBCA, GOTO, TLKM</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-900 dark:text-white">60%</p>
+                        <p class="text-xs text-growth-positive text-accent-600 dark:text-accent-400">+8.2%</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full bg-accent-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Reksadana</p>
+                            <p class="text-xs text-slate-500">Pasar Uang, Pendapatan Tetap</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-900 dark:text-white">30%</p>
+                        <p class="text-xs text-growth-positive text-accent-600 dark:text-accent-400">+4.1%</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Obligasi</p>
+                            <p class="text-xs text-slate-500">SBN, ORI</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-900 dark:text-white">10%</p>
+                        <p class="text-xs text-growth-positive text-accent-600 dark:text-accent-400">+2.5%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="glass-card p-8 rounded-3xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-display font-bold text-xl">Transaksi Terakhir</h3>
+        </div>
+        
+        <div class="space-y-5">
+            <!-- Buy -->
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-rounded">arrow_downward</span>
+                </div>
+                <div class="flex-grow">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Beli BBCA</p>
+                    <p class="text-xs text-slate-500">Hari ini, 09:30 AM</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Rp 2.500.000</p>
+                    <p class="text-xs font-semibold text-accent-600 dark:text-accent-400">Berhasil</p>
+                </div>
+            </div>
+
+            <!-- Sell -->
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-rounded">arrow_upward</span>
+                </div>
+                <div class="flex-grow">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Jual GOTO</p>
+                    <p class="text-xs text-slate-500">Kemarin, 14:15 PM</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Rp 850.000</p>
+                    <p class="text-xs font-semibold text-accent-600 dark:text-accent-400">Berhasil</p>
+                </div>
+            </div>
+
+             <!-- Dividend -->
+             <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-rounded">payments</span>
+                </div>
+                <div class="flex-grow">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Dividen TLKM</p>
+                    <p class="text-xs text-slate-500">12 Ags, 10:00 AM</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Rp 120.000</p>
+                    <p class="text-xs font-semibold text-accent-600 dark:text-accent-400">Berhasil</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="w-full mt-8 py-3 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+            Lihat Semua Riwayat
+        </button>
+    </div>
+</div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white dark:bg-dark-surface border-t border-slate-200 dark:border-dark-border pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white">
+                            <span class="material-symbols-rounded text-sm">lightbulb</span>
+                        </div>
+                        <span class="font-display font-bold text-lg tracking-tight">Cuan<span class="text-primary-600 dark:text-primary-400">Cerdas</span></span>
+                    </a>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                        Platform edukasi dan simulasi investasi nomor satu untuk Gen-Z. Belajar cerdas, cuan mantap.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white mb-4">Produk</h4>
+                    <ul class="space-y-3 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Simulasi Portofolio</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Robo-Advisor</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Modul Edukasi</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Kuis Profil Risiko</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white mb-4">Perusahaan</h4>
+                    <ul class="space-y-3 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Karir</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Pusat Bantuan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 dark:text-white mb-4">Legal</h4>
+                    <ul class="space-y-3 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-dark-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    &copy; 2026 CuanCerdas. Hak Cipta Dilindungi.<br/>
+                    Terdaftar dan diawasi secara simulasi (untuk tujuan edukasi).
+                </p>
+                <div class="flex gap-4 text-slate-400">
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"><span class="material-symbols-rounded">share</span></a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"><span class="material-symbols-rounded">mail</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for interactive elements (optional) -->
+    <script>
+        // Simple scroll effect for navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const glass = navbar.querySelector('.glass');
+            if (window.scrollY > 10) {
+                glass.classList.add('py-2', 'shadow-md');
+                glass.classList.remove('py-3', 'mt-4');
+                glass.classList.add('mt-2');
+            } else {
+                glass.classList.remove('py-2', 'shadow-md');
+                glass.classList.add('py-3', 'mt-4');
+                glass.classList.remove('mt-2');
+            }
+        });
+    </script>
+</body>
+</html>

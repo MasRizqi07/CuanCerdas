@@ -1,0 +1,211 @@
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 animate-fade-in-up">
+    <div>
+        <h1 class="font-display text-4xl font-bold mb-2">Portofolio Kamu</h1>
+        <p class="text-slate-500 dark:text-slate-400">Pantau perkembangan simulasi investasimu secara real-time.</p>
+    </div>
+    <div class="flex gap-3">
+        <button class="px-5 py-2.5 rounded-xl font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-dark-surface border border-slate-200 dark:border-dark-border hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-2">
+            <span class="material-symbols-rounded text-[20px]">download</span>
+            Laporan
+        </button>
+        <button class="px-5 py-2.5 rounded-xl font-bold text-white bg-primary-600 hover:bg-primary-500 transition-all shadow-md hover:shadow-glow-primary flex items-center gap-2">
+            <span class="material-symbols-rounded text-[20px]">add</span>
+            Top Up Virtual
+        </button>
+    </div>
+</div>
+
+<!-- Main Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+    <!-- Total Balance -->
+    <div class="md:col-span-2 glass-card p-8 rounded-3xl relative overflow-hidden group">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-primary-500/10 rounded-full blur-3xl group-hover:bg-primary-500/20 transition-colors"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div>
+                <p class="text-slate-500 dark:text-slate-400 font-semibold mb-2 flex items-center gap-2">
+                    TOTAL SALDO VIRTUAL
+                    <span class="material-symbols-rounded text-[16px] text-slate-400 cursor-help" title="Total nilai aset saat ini">info</span>
+                </p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+                    Rp 150.750.000
+                </h2>
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent-50 text-accent-600 dark:bg-accent-500/10 dark:text-accent-400 font-bold text-sm border border-accent-200 dark:border-accent-500/20">
+                        <span class="material-symbols-rounded text-[16px]">trending_up</span>
+                        +12.5%
+                    </span>
+                    <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">vs bulan lalu</span>
+                </div>
+            </div>
+            <!-- Mini Chart Mockup -->
+            <div class="w-full md:w-1/3 h-24 flex items-end gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                <div class="w-full bg-primary-200 dark:bg-primary-900/50 rounded-t-sm" style="height: 30%"></div>
+                <div class="w-full bg-primary-200 dark:bg-primary-900/50 rounded-t-sm" style="height: 45%"></div>
+                <div class="w-full bg-primary-300 dark:bg-primary-800/50 rounded-t-sm" style="height: 40%"></div>
+                <div class="w-full bg-primary-400 dark:bg-primary-700/50 rounded-t-sm" style="height: 65%"></div>
+                <div class="w-full bg-primary-500 dark:bg-primary-600/50 rounded-t-sm" style="height: 55%"></div>
+                <div class="w-full bg-primary-600 dark:bg-primary-500/80 rounded-t-sm" style="height: 80%"></div>
+                <div class="w-full bg-accent-500 rounded-t-sm relative shadow-[0_0_15px_rgba(34,197,94,0.4)]" style="height: 100%">
+                    <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rounded-full shadow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Target Kemajuan -->
+    <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+        <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center">
+                <span class="material-symbols-rounded">flag</span>
+            </div>
+            <button class="text-slate-400 hover:text-primary-600 transition-colors">
+                <span class="material-symbols-rounded">more_horiz</span>
+            </button>
+        </div>
+        <div>
+            <h3 class="font-display font-bold text-lg mb-1">Dana Pensiun Dini</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Target: Rp 500.000.000</p>
+            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+                <div class="h-full bg-gradient-to-r from-orange-400 to-orange-500 w-[30%] rounded-full relative">
+                    <div class="absolute top-0 right-0 bottom-0 left-0 bg-[linear-gradient(45deg,rgba(255,255,255,0.15)_25%,transparent_25%,transparent_50%,rgba(255,255,255,0.15)_50%,rgba(255,255,255,0.15)_75%,transparent_75%,transparent)] bg-[length:1rem_1rem] animate-[progress_1s_linear_infinite]"></div>
+                </div>
+            </div>
+            <div class="flex justify-between text-xs font-semibold">
+                <span class="text-orange-600 dark:text-orange-400">30% Tercapai</span>
+                <span class="text-slate-400">Sisa: Rp 349.250.000</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in-up" style="animation-delay: 0.2s;">
+    <!-- Asset Allocation -->
+    <div class="lg:col-span-2 glass-card p-8 rounded-3xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-display font-bold text-xl">Alokasi Aset</h3>
+            <button class="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">Lihat Detail</button>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-8 items-center">
+            <!-- Circular Chart Mockup -->
+            <div class="relative w-48 h-48 shrink-0">
+                <svg viewBox="0 0 100 100" class="w-full h-full transform -rotate-90 drop-shadow-md">
+                    <!-- Saham -->
+                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="#4f46e5" stroke-width="20" stroke-dasharray="251.2" stroke-dashoffset="100.48" class="hover:opacity-80 transition-opacity cursor-pointer"></circle> <!-- 60% -->
+                    <!-- Reksadana -->
+                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="#22c55e" stroke-width="20" stroke-dasharray="251.2" stroke-dashoffset="175.84" stroke-dashoffset-start="150.72" class="hover:opacity-80 transition-opacity cursor-pointer transform origin-center" style="transform: rotate(216deg);"></circle> <!-- 30% -->
+                    <!-- Obligasi -->
+                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="#f59e0b" stroke-width="20" stroke-dasharray="251.2" stroke-dashoffset="226.08" class="hover:opacity-80 transition-opacity cursor-pointer transform origin-center" style="transform: rotate(324deg);"></circle> <!-- 10% -->
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                    <span class="text-xs font-bold text-slate-400">Total</span>
+                    <span class="font-display font-bold text-lg">3 Aset</span>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="w-full space-y-4">
+                <div class="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full bg-primary-600 shadow-[0_0_10px_rgba(79,70,229,0.5)]"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Saham</p>
+                            <p class="text-xs text-slate-500">BBCA, GOTO, TLKM</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-900 dark:text-white">60%</p>
+                        <p class="text-xs text-growth-positive text-accent-600 dark:text-accent-400">+8.2%</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full bg-accent-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Reksadana</p>
+                            <p class="text-xs text-slate-500">Pasar Uang, Pendapatan Tetap</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-900 dark:text-white">30%</p>
+                        <p class="text-xs text-growth-positive text-accent-600 dark:text-accent-400">+4.1%</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Obligasi</p>
+                            <p class="text-xs text-slate-500">SBN, ORI</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-900 dark:text-white">10%</p>
+                        <p class="text-xs text-growth-positive text-accent-600 dark:text-accent-400">+2.5%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="glass-card p-8 rounded-3xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-display font-bold text-xl">Transaksi Terakhir</h3>
+        </div>
+        
+        <div class="space-y-5">
+            <!-- Buy -->
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-rounded">arrow_downward</span>
+                </div>
+                <div class="flex-grow">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Beli BBCA</p>
+                    <p class="text-xs text-slate-500">Hari ini, 09:30 AM</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Rp 2.500.000</p>
+                    <p class="text-xs font-semibold text-accent-600 dark:text-accent-400">Berhasil</p>
+                </div>
+            </div>
+
+            <!-- Sell -->
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-rounded">arrow_upward</span>
+                </div>
+                <div class="flex-grow">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Jual GOTO</p>
+                    <p class="text-xs text-slate-500">Kemarin, 14:15 PM</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Rp 850.000</p>
+                    <p class="text-xs font-semibold text-accent-600 dark:text-accent-400">Berhasil</p>
+                </div>
+            </div>
+
+             <!-- Dividend -->
+             <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-rounded">payments</span>
+                </div>
+                <div class="flex-grow">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Dividen TLKM</p>
+                    <p class="text-xs text-slate-500">12 Ags, 10:00 AM</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-bold text-sm text-slate-900 dark:text-white">Rp 120.000</p>
+                    <p class="text-xs font-semibold text-accent-600 dark:text-accent-400">Berhasil</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="w-full mt-8 py-3 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+            Lihat Semua Riwayat
+        </button>
+    </div>
+</div>
