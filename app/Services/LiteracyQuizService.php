@@ -14,7 +14,13 @@ class LiteracyQuizService
 
     public function submitQuiz(User $user, EducationModule $module, array $questions, array $answers): array
     {
-        $questionIds = array_column($questions, 'id');
+        $dbQuiz = $module->quiz()->first();
+        if (!$dbQuiz || empty($dbQuiz->questions)) {
+            throw new \RuntimeException('Data kuis tidak ditemukan atau rusak untuk module ini.');
+        }
+        $sourceQuestions = $dbQuiz->questions;
+
+        $questionIds = array_column($sourceQuestions, 'id');
         $answeredIds = array_keys($answers);
 
         if (array_diff($questionIds, $answeredIds) !== []) {
@@ -22,13 +28,13 @@ class LiteracyQuizService
         }
 
         $correctCount = 0;
-        foreach ($questions as $q) {
-            if (isset($answers[$q['id']]) && $answers[$q['id']] === $q['correct_option']) {
+        foreach ($sourceQuestions as $q) {
+            if (isset($answers[$q['id']]) && (int) $answers[$q['id']] === (int) ($q['correct_option'] ?? null)) {
                 $correctCount++;
             }
         }
 
-        $score = (int) round(($correctCount / count($questions)) * 100);
+        $score = count($sourceQuestions) > 0 ? (int) round(($correctCount / count($sourceQuestions)) * 100) : 0;
         $passed = $score >= 70;
 
         LiteracyQuizAttempt::create([

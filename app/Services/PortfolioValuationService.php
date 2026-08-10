@@ -9,6 +9,8 @@ use Carbon\Carbon;
 
 class PortfolioValuationService
 {
+    private ?string $cachedAnchorDate = null;
+
     public function valueOnDate(VirtualPortfolio $portfolio, Carbon $realDate): array
     {
         $cached = $portfolio->valueCache()->where('date', $realDate->toDateString())->first();
@@ -19,30 +21,103 @@ class PortfolioValuationService
         $simulatedDate = $this->toSimulatedDate($portfolio, $realDate);
         $result = $this->computeValue($portfolio, $simulatedDate);
 
-        PortfolioValueCache::create([
-            'portfolio_id' => $portfolio->id,
-            'date' => $realDate->toDateString(), // cache key TETAP tanggal real (kapan user buka)
-            'computed_value' => $result['value'],
-            'is_clamped' => $result['is_clamped'],
-        ]);
+        $cached = PortfolioValueCache::firstOrCreate(
+            [
+                'portfolio_id' => $portfolio->id,
+                'date' => $realDate->toDateString(),
+            ],
+            [
+                'computed_value' => $result['value'],
+                'is_clamped' => $result['is_clamped'],
+            ]
+        );
 
-        return $result;
+        return [
+            'value' => $cached->computed_value,
+            'is_clamped' => $cached->is_clamped,
+            'clamped_to' => $result['clamped_to'],
+        ];
+    }
+
+    public function valueOnDateRange(VirtualPortfolio $portfolio, Carbon $start, Carbon $end): array
+    {
+        $existingCaches = $portfolio->valueCache()
+            ->whereBetween('date', [$start->toDateString(), $end->toDateString()])
+            ->get()
+            ->keyBy(function ($item) {
+                return Carbon::parse($item->date)->toDateString();
+            });
+
+        $missingDates = [];
+        for ($date = $start->copy(); $date->lessThanOrEqualTo($end); $date->addDay()) {
+            $dateStr = $date->toDateString();
+            if (!$existingCaches->has($dateStr)) {
+                $missingDates[] = $date->copy();
+            }
+        }
+
+        if (!empty($missingDates)) {
+            $now = now();
+            $newRecords = [];
+            foreach ($missingDates as $mDate) {
+                $simulatedDate = $this->toSimulatedDate($portfolio, $mDate);
+                $result = $this->computeValue($portfolio, $simulatedDate);
+                $newRecords[] = [
+                    'portfolio_id' => $portfolio->id,
+                    'date' => $mDate->toDateString(),
+                    'computed_value' => $result['value'],
+                    'is_clamped' => $result['is_clamped'] ? 1 : 0,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+
+            PortfolioValueCache::insertOrIgnore($newRecords);
+
+            $existingCaches = $portfolio->valueCache()
+                ->whereBetween('date', [$start->toDateString(), $end->toDateString()])
+                ->get()
+                ->keyBy(function ($item) {
+                    return Carbon::parse($item->date)->toDateString();
+                });
+        }
+
+        $results = [];
+        for ($date = $start->copy(); $date->lessThanOrEqualTo($end); $date->addDay()) {
+            $dateStr = $date->toDateString();
+            $cached = $existingCaches->get($dateStr);
+            $results[$dateStr] = [
+                'value' => $cached ? (float) $cached->computed_value : (float) $portfolio->initial_balance,
+                'is_clamped' => $cached ? (bool) $cached->is_clamped : false,
+            ];
+        }
+
+        return $results;
     }
 
     /** Anchor = tanggal paling awal di seluruh dataset historis. Hari replay = anchor + (hari sejak user mulai simulasi). */
     public function toSimulatedDate(VirtualPortfolio $portfolio, Carbon $realDate): Carbon
     {
-        $anchor = HistoricalNav::min('date');
-        if (!$anchor) {
-            throw new \RuntimeException('historical_navs kosong — seeder belum dijalankan.');
-        }
+        $anchor = $this->getAnchorDate();
         $daysElapsed = Carbon::parse($portfolio->started_at)->diffInDays($realDate);
         return Carbon::parse($anchor)->addDays($daysElapsed);
     }
 
+    private function getAnchorDate(): string
+    {
+        if ($this->cachedAnchorDate === null) {
+            $anchor = HistoricalNav::min('date');
+            if (!$anchor) {
+                throw new \RuntimeException('historical_navs kosong — seeder belum dijalankan.');
+            }
+            $this->cachedAnchorDate = $anchor;
+        }
+        return $this->cachedAnchorDate;
+    }
+
     private function computeValue(VirtualPortfolio $portfolio, Carbon $simulatedDate): array
     {
-        $anchor = HistoricalNav::min('date');
+        $anchor = $this->getAnchorDate();
         $total = 0;
         $anyClamped = false;
         $clampedTo = null;

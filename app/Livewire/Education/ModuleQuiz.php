@@ -21,7 +21,11 @@ class ModuleQuiz extends Component
             abort(404, 'Kuis tidak ditemukan untuk modul ini.');
         }
 
-        $this->questions = $this->module->quiz->questions;
+        $rawQuestions = $this->module->quiz->questions ?? [];
+        $this->questions = array_map(function (array $question) {
+            unset($question['correct_option']);
+            return $question;
+        }, $rawQuestions);
     }
 
     public function selectAnswer(int $questionId, int $value): void

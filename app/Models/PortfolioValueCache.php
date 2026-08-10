@@ -19,7 +19,7 @@ class PortfolioValueCache extends Model
     protected function casts(): array
     {
         return [
-            'date' => 'date',
+            'date' => 'date:Y-m-d',
             'computed_value' => 'decimal:2',
             'is_clamped' => 'boolean',
         ];

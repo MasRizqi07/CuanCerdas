@@ -44,12 +44,13 @@ class PortfolioDashboard extends Component
             $plotStart = $startDate->copy();
         }
 
-        for ($date = $plotStart->copy(); $date->lessThanOrEqualTo($endDate); $date->addDay()) {
-            $result = $service->valueOnDate($this->portfolio, $date);
+        $rangeResults = $service->valueOnDateRange($this->portfolio, $plotStart, $endDate);
+
+        foreach ($rangeResults as $dateStr => $result) {
+            $date = Carbon::parse($dateStr);
             $dates[] = $date->format('d M');
             $values[] = $result['value'];
-            
-            // Check if latest date is clamped
+
             if ($date->isSameDay($endDate)) {
                 $this->isDataClamped = $result['is_clamped'];
             }

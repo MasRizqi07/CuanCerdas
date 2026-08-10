@@ -59,6 +59,9 @@ class StartSimulation extends Component
             app(\App\Services\BadgeAwardService::class)->award($user, 'first_portfolio');
 
             $this->redirect(route('simulation.dashboard'), navigate: true);
+        } catch (\Illuminate\Database\QueryException $e) {
+            session()->flash('info', 'Anda sudah memiliki portofolio aktif.');
+            $this->redirect(route('simulation.dashboard'), navigate: true);
         } catch (\Exception $e) {
             session()->flash('error', 'Gagal memulai simulasi: ' . $e->getMessage());
         }

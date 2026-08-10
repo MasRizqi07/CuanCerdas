@@ -27,12 +27,12 @@ class LiteracyQuizServiceTest extends TestCase
     {
         $user = User::factory()->create();
         $module = EducationModule::create(['title' => 'Test', 'content' => 'Test', 'order' => 1, 'category' => 'basics']);
-        $quiz = LiteracyQuiz::create(['module_id' => $module->id, 'questions' => []]);
         
         $questions = [
             ['id' => 1, 'text' => 'Q1', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
             ['id' => 2, 'text' => 'Q2', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
         ];
+        $quiz = LiteracyQuiz::create(['module_id' => $module->id, 'questions' => $questions]);
         $answers = [1 => 1, 2 => 1];
 
         $result = $this->service->submitQuiz($user, $module, $questions, $answers);
@@ -52,12 +52,12 @@ class LiteracyQuizServiceTest extends TestCase
     {
         $user = User::factory()->create();
         $module = EducationModule::create(['title' => 'Test', 'content' => 'Test', 'order' => 1, 'category' => 'basics']);
-        $quiz = LiteracyQuiz::create(['module_id' => $module->id, 'questions' => []]);
         
         $questions = [
             ['id' => 1, 'text' => 'Q1', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
             ['id' => 2, 'text' => 'Q2', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
         ];
+        $quiz = LiteracyQuiz::create(['module_id' => $module->id, 'questions' => $questions]);
         $answers = [1 => 2, 2 => 2];
 
         $result = $this->service->submitQuiz($user, $module, $questions, $answers);
@@ -68,5 +68,16 @@ class LiteracyQuizServiceTest extends TestCase
             'user_id' => $user->id,
             'module_id' => $module->id,
         ]);
+    }
+
+    public function test_submit_quiz_throws_exception_when_quiz_data_missing(): void
+    {
+        $user = User::factory()->create();
+        $module = EducationModule::create(['title' => 'No Quiz Module', 'content' => 'Test', 'order' => 1, 'category' => 'basics']);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Data kuis tidak ditemukan atau rusak untuk module ini.');
+
+        $this->service->submitQuiz($user, $module, [], []);
     }
 }
