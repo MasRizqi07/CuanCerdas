@@ -19,7 +19,7 @@ Dibangun dengan antarmuka **Premium Glassmorphism** bergaya modern, CuanCerdas t
 
 ## 🛠 Teknologi yang Digunakan
 
-- **Backend**: Laravel 11 (PHP 8.2+)
+- **Backend**: Laravel 13 (PHP 8.3+)
 - **Frontend / Fullstack**: Laravel Livewire v3 & Volt (Kombinasi SPA-like behavior via `wire:navigate`)
 - **Styling**: Tailwind CSS v4 (Sistem utility murni tanpa plugin eksternal berlebihan, fully custom variables di `app.css` & `tokens.css`)
 - **Database**: SQLite (Default, sangat mudah untuk setup lokal)
@@ -33,7 +33,7 @@ Dibangun dengan antarmuka **Premium Glassmorphism** bergaya modern, CuanCerdas t
 Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi secara lokal di komputermu:
 
 ### 1. Kebutuhan Sistem
-- PHP >= 8.2
+- PHP >= 8.3
 - Composer
 - Node.js (direkomendasikan v18+ atau v20/v22)
 - Ekstensi PHP SQLite (jika menggunakan database bawaan)
@@ -41,7 +41,7 @@ Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi secara lokal di ko
 ### 2. Instalasi
 1. Clone repositori ini:
    ```bash
-   git clone https://github.com/MasRizqi07/ANTIGRAVITY.git cuancerdas
+   git clone https://github.com/MasRizqi07/CuanCerdas.git cuancerdas
    cd cuancerdas
    ```
 
@@ -61,6 +61,25 @@ Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi secara lokal di ko
 Aplikasi ini sudah dilengkapi dengan _seeder_ lengkap yang berisi data historis *NAV* untuk simulasi, soal kuis profil risiko, dan materi modul edukasi.
 Jalankan perintah ini:
 ```bash
+php artisan migrate:fresh --seed
+```
+
+---
+
+## 📊 Sumber Data Historis NAV
+
+Data historis NAV yang digunakan untuk simulasi portofolio investasi merupakan data historis riil dari instrumen & indikator pasar keuangan Indonesia:
+- **Pasar Uang (`pasar_uang`)**: Berbasis tingkat suku bunga acuan Bank Indonesia (BI Rate 6.00% p.a.) yang di-compound secara harian pada hari kerja bursa.
+- **Obligasi (`obligasi`)**: Berbasis data historis harga pasar harian Premier ETF Indonesia Sovereign Bond (`XISI.JK`) dari Bursa Efek Indonesia (IDX) via Yahoo Finance, dinormalisasi ke basis awal 1000.00.
+- **Saham & Campuran (`saham_campuran`)**: Berbasis data historis harian Indeks Harga Saham Gabungan (`^JKSE` / IHSG) dari Bursa Efek Indonesia (IDX) via Yahoo Finance, dinormalisasi ke basis awal 1000.00.
+
+### Reproduksi & Pembaruan Data
+Script transformasi data tersedia di repository untuk memastikan proses pengumpulan data bersifat *reproducible*:
+```bash
+# Mengunduh & mentransformasi data publik terbaru menjadi historical_navs.csv
+python database/seeders/data/transform_historical_data.py
+
+# Re-seed database dengan data baru
 php artisan migrate:fresh --seed
 ```
 

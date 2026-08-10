@@ -120,72 +120,86 @@
                     <!-- Chart fallback (optional visualizer) -->
                     <div class="glass-card p-6 rounded-3xl hidden md:block">
                         <h3 class="font-bold text-slate-900 dark:text-white mb-4 text-center">Distribusi Visual</h3>
-                        <div class="relative w-full max-w-[200px] mx-auto aspect-square">
+                        <div class="relative w-full max-w-[200px] mx-auto aspect-square" wire:ignore>
                             <canvas id="allocationChart"></canvas>
                         </div>
                     </div>
                 </div>
             </div>
 
-            {{-- Chart.js --}}
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            {{-- Chart.js Integration via Vite bundle --}}
             <script>
-                document.addEventListener('livewire:initialized', () => {
-                    const ctx = document.getElementById('allocationChart')?.getContext('2d');
-                    if(!ctx) return;
-                    const style = getComputedStyle(document.documentElement);
+                (function() {
+                    const renderChart = () => {
+                        const canvas = document.getElementById('allocationChart');
+                        if (!canvas || typeof Chart === 'undefined') return;
 
-                    // Grab tokens
-                    const brandColor = style.getPropertyValue('--color-brand-500').trim() || '#6366f1';
-                    const growthColor = style.getPropertyValue('--color-growth-500').trim() || '#22c55e';
-                    const riskColor = style.getPropertyValue('--color-risk-500').trim() || '#f59e0b';
-                    const textColor = style.getPropertyValue('--color-text-primary').trim() || '#0f172a';
+                        const existingChart = Chart.getChart(canvas);
+                        if (existingChart) {
+                            existingChart.destroy();
+                        }
 
-                    Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
-                    Chart.defaults.color = textColor;
+                        const ctx = canvas.getContext('2d');
+                        const style = getComputedStyle(document.documentElement);
 
-                    new Chart(ctx, {
-                        type: 'doughnut',
-                        data: {
-                            labels: @json(array_column($allocations, 'category')),
-                            datasets: [{
-                                data: @json(array_column($allocations, 'percentage')),
-                                backgroundColor: [
-                                    brandColor,
-                                    growthColor,
-                                    riskColor,
-                                    '#f43f5e',
-                                    '#8b5cf6'
-                                ],
-                                borderWidth: 0,
-                                hoverOffset: 4,
-                                borderRadius: 4,
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: true,
-                            cutout: '75%',
-                            plugins: {
-                                legend: {
-                                    display: false
-                                },
-                                tooltip: {
-                                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                                    titleFont: { size: 12, weight: 'bold' },
-                                    bodyFont: { size: 12 },
-                                    padding: 8,
-                                    cornerRadius: 8,
-                                    callbacks: {
-                                        label: function(context) {
-                                            return ' ' + context.label + ': ' + context.parsed + '%';
+                        const brandColor = style.getPropertyValue('--color-brand-500').trim() || '#6366f1';
+                        const growthColor = style.getPropertyValue('--color-growth-500').trim() || '#22c55e';
+                        const riskColor = style.getPropertyValue('--color-risk-500').trim() || '#f59e0b';
+                        const textColor = style.getPropertyValue('--color-text-primary').trim() || '#0f172a';
+
+                        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+                        Chart.defaults.color = textColor;
+
+                        new Chart(ctx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: @json(array_column($allocations, 'category')),
+                                datasets: [{
+                                    data: @json(array_column($allocations, 'percentage')),
+                                    backgroundColor: [
+                                        brandColor,
+                                        growthColor,
+                                        riskColor,
+                                        '#f43f5e',
+                                        '#8b5cf6'
+                                    ],
+                                    borderWidth: 0,
+                                    hoverOffset: 4,
+                                    borderRadius: 4,
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: true,
+                                cutout: '75%',
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                                        titleFont: { size: 12, weight: 'bold' },
+                                        bodyFont: { size: 12 },
+                                        padding: 8,
+                                        cornerRadius: 8,
+                                        callbacks: {
+                                            label: function(context) {
+                                                return ' ' + context.label + ': ' + context.parsed + '%';
+                                            }
                                         }
                                     }
                                 }
                             }
-                        }
-                    });
-                });
+                        });
+                    };
+
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', renderChart);
+                    } else {
+                        renderChart();
+                    }
+                    document.addEventListener('livewire:navigated', renderChart);
+                })();
             </script>
         @endif
     </div>

@@ -62,7 +62,7 @@
                             Pertumbuhan Nilai
                         </h3>
                     </div>
-                    <div class="relative h-[300px] w-full">
+                    <div class="relative h-[300px] w-full" wire:ignore>
                         <canvas id="portfolioChart"></canvas>
                     </div>
                 </div>
@@ -133,112 +133,17 @@
         </div>
     </div>
 
-    <!-- Chart.js Integration -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js Integration via Vite bundle -->
     <script>
-        document.addEventListener('livewire:initialized', () => {
-            const ctx = document.getElementById('portfolioChart').getContext('2d');
-            
-            // Access CSS variables for theming
-            const style = getComputedStyle(document.documentElement);
-            const brandColor = style.getPropertyValue('--color-primary-500').trim() || '#6366f1';
-            const textColor = style.getPropertyValue('--color-slate-500').trim() || '#64748b';
-            const gridColor = style.getPropertyValue('--color-slate-200').trim() || '#e2e8f0';
-            const bodyColor = style.getPropertyValue('--color-slate-900').trim() || '#0f172a';
-            
-            // Dark mode overrides
-            const isDarkMode = document.documentElement.classList.contains('dark');
-            const actualGridColor = isDarkMode ? '#334155' : gridColor;
-            const actualTextColor = isDarkMode ? '#94a3b8' : textColor;
+        (function() {
+            const renderChart = () => {
+                const canvas = document.getElementById('portfolioChart');
+                if (!canvas || typeof Chart === 'undefined') return;
 
-            const data = @json($chartData);
-            
-            Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
-            
-            // Optional: Create a gradient for the line chart fill
-            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-            gradient.addColorStop(0, brandColor + '40'); // 25% opacity
-            gradient.addColorStop(1, brandColor + '00'); // 0% opacity
-
-            const chart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: data.labels,
-                    datasets: [{
-                        label: 'Nilai Portofolio (Rp)',
-                        data: data.values,
-                        borderColor: brandColor,
-                        backgroundColor: gradient,
-                        borderWidth: 3,
-                        pointBackgroundColor: brandColor,
-                        pointBorderColor: '#fff',
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: brandColor,
-                        pointRadius: 0, 
-                        pointHoverRadius: 6,
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'index',
-                        intersect: false,
-                    },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: isDarkMode ? 'rgba(15, 23, 42, 0.9)' : 'rgba(255, 255, 255, 0.9)',
-                            titleColor: isDarkMode ? '#fff' : '#0f172a',
-                            bodyColor: isDarkMode ? '#cbd5e1' : '#475569',
-                            borderColor: isDarkMode ? '#334155' : '#e2e8f0',
-                            borderWidth: 1,
-                            titleFont: { family: 'Plus Jakarta Sans', size: 13, weight: 'bold' },
-                            bodyFont: { family: 'Inter', size: 13, weight: '500' },
-                            padding: 12,
-                            cornerRadius: 12,
-                            callbacks: {
-                                label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) {
-                                        label += ': ';
-                                    }
-                                    if (context.parsed.y !== null) {
-                                        label += new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(context.parsed.y);
-                                    }
-                                    return label;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            ticks: { color: actualTextColor, font: { family: 'Inter', size: 11, weight: '600' } }
-                        },
-                        y: {
-                            grid: { color: actualGridColor, drawBorder: false },
-                            border: { dash: [4, 4] },
-                            ticks: { 
-                                color: actualTextColor,
-                                font: { family: 'Inter', size: 11, weight: '600' },
-                                maxTicksLimit: 6,
-                                callback: function(value) {
-                                    return 'Rp ' + new Intl.NumberFormat('id-ID', { notation: 'compact' }).format(value);
-                                }
-                            }
-                        }
-                    }
+                const existingChart = Chart.getChart(canvas);
+                if (existingChart) {
+                    existingChart.destroy();
                 }
-            });
-
-            // Listen for Livewire updates
-            Livewire.on('chartDataUpdated', (newData) => {
-                const dataObj = newData[0];
-                chart.data.labels = dataObj.labels;
-                chart.data.datasets[0].data = dataObj.values;
                 chart.update();
             });
             
