@@ -117,10 +117,10 @@
                         </a>
                     </div>
                     
-                    <!-- Chart fallback (optional visualizer) -->
-                    <div class="glass-card p-6 rounded-3xl hidden md:block">
-                        <h3 class="font-bold text-slate-900 dark:text-white mb-4 text-center">Distribusi Visual</h3>
-                        <div class="relative w-full max-w-[200px] mx-auto aspect-square" wire:ignore>
+                    <!-- Chart visualizer -->
+                    <div class="glass-card p-5 sm:p-6 rounded-3xl block w-full">
+                        <h3 class="font-bold text-slate-900 dark:text-white mb-4 text-center text-base sm:text-lg">Distribusi Visual</h3>
+                        <div class="relative w-full max-w-[180px] xs:max-w-[200px] sm:max-w-[220px] mx-auto aspect-square" wire:ignore>
                             <canvas id="allocationChart"></canvas>
                         </div>
                     </div>

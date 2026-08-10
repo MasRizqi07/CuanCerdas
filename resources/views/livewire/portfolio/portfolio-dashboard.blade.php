@@ -35,34 +35,34 @@
             <div class="lg:col-span-2 space-y-8 transition-all duration-700 delay-100 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'">
                 
                 {{-- Total Value Card --}}
-                <div class="glass-card p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 relative overflow-hidden group">
+                <div class="glass-card p-5 sm:p-8 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6 relative overflow-hidden group">
                     <div class="absolute -right-10 -top-10 w-32 h-32 bg-primary-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-primary-500/20 transition-all"></div>
                     
                     <div class="relative z-10">
-                        <p class="text-sm font-bold mb-2 text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Nilai Portofolio (Virtual)</p>
-                        <h2 class="font-display text-4xl sm:text-5xl font-extrabold tabular-nums text-slate-900 dark:text-white drop-shadow-sm">
+                        <p class="text-xs sm:text-sm font-bold mb-1 sm:mb-2 text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Nilai Portofolio (Virtual)</p>
+                        <h2 class="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extrabold tabular-nums text-slate-900 dark:text-white drop-shadow-sm">
                             Rp {{ number_format($currentValue, 0, ',', '.') }}
                         </h2>
                     </div>
                     
                     <div class="text-left sm:text-right relative z-10">
-                        <p class="text-sm font-bold mb-2 text-slate-500 dark:text-slate-400 uppercase tracking-wider">Return Total</p>
-                        <div class="inline-flex items-center px-4 py-2 rounded-xl text-lg font-bold tabular-nums {{ $returnPercentage >= 0 ? 'bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-400 border border-accent-200 dark:border-accent-800' : 'bg-risk-100 dark:bg-risk-900/30 text-risk-700 dark:text-risk-400 border border-risk-200 dark:border-risk-800' }} shadow-sm">
-                            <span class="material-symbols-rounded mr-1 text-[20px]">{{ $returnPercentage >= 0 ? 'trending_up' : 'trending_down' }}</span>
+                        <p class="text-xs sm:text-sm font-bold mb-1 sm:mb-2 text-slate-500 dark:text-slate-400 uppercase tracking-wider">Return Total</p>
+                        <div class="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-base sm:text-lg font-bold tabular-nums {{ $returnPercentage >= 0 ? 'bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-400 border border-accent-200 dark:border-accent-800' : 'bg-risk-100 dark:bg-risk-900/30 text-risk-700 dark:text-risk-400 border border-risk-200 dark:border-risk-800' }} shadow-sm">
+                            <span class="material-symbols-rounded mr-1 text-[18px] sm:text-[20px]">{{ $returnPercentage >= 0 ? 'trending_up' : 'trending_down' }}</span>
                             {{ $returnPercentage >= 0 ? '+' : '' }}{{ number_format($returnPercentage, 2) }}%
                         </div>
                     </div>
                 </div>
 
                 {{-- Chart Card --}}
-                <div class="glass-card p-6 sm:p-8 rounded-3xl">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <div class="glass-card p-4 sm:p-8 rounded-3xl">
+                    <div class="flex justify-between items-center mb-4 sm:mb-6">
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <span class="material-symbols-rounded text-primary-500">monitoring</span>
                             Pertumbuhan Nilai
                         </h3>
                     </div>
-                    <div class="relative h-[300px] w-full" wire:ignore>
+                    <div class="relative h-[220px] xs:h-[250px] sm:h-[300px] w-full" wire:ignore>
                         <canvas id="portfolioChart"></canvas>
                     </div>
                 </div>

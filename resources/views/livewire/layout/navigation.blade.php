@@ -20,16 +20,16 @@ new class extends Component
         @scroll.window="scrolled = (window.pageYOffset > 10)" 
         class="fixed top-0 w-full z-50 transition-all duration-300">
         
-    <nav :class="scrolled ? 'py-2 shadow-md mt-2' : 'py-3 mt-4'" 
-         class="glass mx-4 rounded-2xl px-6 transition-all duration-300 border border-slate-200/50 dark:border-white/5">
+    <nav :class="scrolled ? 'py-2 shadow-md mt-2' : 'py-2.5 sm:py-3 mt-2 sm:mt-4'" 
+         class="glass mx-2 sm:mx-4 rounded-2xl px-3.5 sm:px-6 transition-all duration-300 border border-slate-200/50 dark:border-white/5">
         
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <!-- Logo -->
             <a href="{{ route('dashboard') }}" wire:navigate class="flex items-center gap-2 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white shadow-glow-primary group-hover:scale-105 transition-transform">
-                    <span class="material-symbols-rounded">lightbulb</span>
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white shadow-glow-primary group-hover:scale-105 transition-transform">
+                    <span class="material-symbols-rounded text-xl sm:text-2xl">lightbulb</span>
                 </div>
-                <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white">Cuan<span class="text-primary-600 dark:text-primary-400">Cerdas</span></span>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">Cuan<span class="text-primary-600 dark:text-primary-400">Cerdas</span></span>
             </a>
 
             <!-- Desktop Nav -->
@@ -45,7 +45,7 @@ new class extends Component
 
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm font-semibold text-slate-700 dark:text-slate-300">
+                        <button class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
                             <div x-data="{{ json_encode(['name' => auth()->user()->name]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
                             <span class="material-symbols-rounded text-[18px]">expand_more</span>
                         </button>
@@ -57,7 +57,7 @@ new class extends Component
                         </x-dropdown-link>
 
                         <!-- Authentication -->
-                        <button wire:click="logout" class="w-full text-start">
+                        <button wire:click="logout" class="w-full text-start cursor-pointer">
                             <x-dropdown-link>
                                 Keluar
                             </x-dropdown-link>
@@ -67,9 +67,9 @@ new class extends Component
             </div>
 
             <!-- Mobile Menu Toggle -->
-            <div class="flex items-center gap-4 md:hidden">
+            <div class="flex items-center gap-2 sm:gap-4 md:hidden">
                 <x-theme-toggle />
-                <button @click="open = ! open" class="text-slate-600 dark:text-slate-300 hover:text-primary-600">
+                <button @click="open = ! open" aria-label="Toggle Navigation" class="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 focus:outline-none cursor-pointer">
                     <span class="material-symbols-rounded text-2xl" x-text="open ? 'close' : 'menu'"></span>
                 </button>
             </div>

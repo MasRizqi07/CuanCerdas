@@ -42,29 +42,29 @@
         <div class="space-y-6 sm:space-y-8">
             @foreach ($questions as $index => $question)
                 @php $delay = ($index * 150) + 200; @endphp
-                <div class="glass-card p-6 sm:p-8 rounded-3xl transition-all duration-700 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'" style="transition-delay: {{ $delay }}ms;">
-                    <div class="flex items-start gap-4 mb-6">
-                        <span class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm bg-primary-600 text-white shadow-glow-primary">
+                <div class="glass-card p-4 xs:p-5 sm:p-8 rounded-3xl transition-all duration-700 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'" style="transition-delay: {{ $delay }}ms;">
+                    <div class="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-6">
+                        <span class="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-bold text-xs sm:text-sm bg-primary-600 text-white shadow-glow-primary mt-0.5">
                             {{ $index + 1 }}
                         </span>
-                        <h2 class="font-display text-xl font-bold leading-relaxed pt-1 text-slate-900 dark:text-white">
+                        <h2 class="font-display text-base xs:text-lg sm:text-xl font-bold leading-relaxed text-slate-900 dark:text-white">
                             {{ $question['text'] }}
                         </h2>
                     </div>
 
-                    <div class="grid gap-3 sm:gap-4 pl-0 sm:pl-14">
+                    <div class="grid gap-2.5 sm:gap-4 pl-0 sm:pl-14">
                         @foreach ($question['options'] as $option)
                             @php
                                 $isSelected = isset($selectedAnswers[$question['id']]) && $selectedAnswers[$question['id']] === $option['score'];
                             @endphp
                             <button
                                 wire:click="selectAnswer({{ $question['id'] }}, {{ $option['score'] }})"
-                                class="w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group {{ $isSelected ? 'bg-primary-50 dark:bg-primary-900/20 border-primary-500 text-primary-700 dark:text-primary-300 shadow-md shadow-primary-500/10' : 'bg-white dark:bg-dark-surface border-slate-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 text-slate-700 dark:text-slate-300' }}"
+                                class="w-full text-left p-3.5 sm:p-5 rounded-2xl border-2 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group cursor-pointer {{ $isSelected ? 'bg-primary-50 dark:bg-primary-900/20 border-primary-500 text-primary-700 dark:text-primary-300 shadow-md shadow-primary-500/10' : 'bg-white dark:bg-dark-surface border-slate-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 text-slate-700 dark:text-slate-300' }}"
                             >
-                                <span class="font-bold text-base sm:text-lg relative z-10">{{ $option['label'] }}</span>
+                                <span class="font-bold text-sm sm:text-lg relative z-10 pr-6 sm:pr-0">{{ $option['label'] }}</span>
                                 @if ($isSelected)
-                                    <div class="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-primary-600 dark:text-primary-400">
-                                        <span class="material-symbols-rounded">check_circle</span>
+                                    <div class="absolute right-3.5 sm:right-4 top-1/2 -translate-y-1/2 z-10 text-primary-600 dark:text-primary-400">
+                                        <span class="material-symbols-rounded text-xl sm:text-2xl">check_circle</span>
                                     </div>
                                 @endif
                             </button>
@@ -75,11 +75,11 @@
         </div>
 
         {{-- Submit Button --}}
-        <div class="mt-12 text-center transition-all duration-700 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'" style="transition-delay: {{ count($questions) * 150 + 200 }}ms;">
+        <div class="mt-8 sm:mt-12 text-center transition-all duration-700 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'" style="transition-delay: {{ count($questions) * 150 + 200 }}ms;">
             <button
                 wire:click="submit"
                 wire:loading.attr="disabled"
-                class="w-full sm:w-auto px-10 py-4 rounded-2xl text-white font-extrabold text-lg transition-all duration-300 shadow-md flex items-center justify-center gap-2 mx-auto {{ count($selectedAnswers) < count($questions) ? 'opacity-50 cursor-not-allowed bg-slate-400 dark:bg-slate-700' : 'bg-primary-600 hover:bg-primary-500 hover:scale-105 hover:-translate-y-1 hover:shadow-glow-primary' }}"
+                class="w-full sm:w-auto px-6 sm:px-10 py-3.5 sm:py-4 rounded-2xl text-white font-extrabold text-base sm:text-lg transition-all duration-300 shadow-md flex items-center justify-center gap-2 mx-auto cursor-pointer {{ count($selectedAnswers) < count($questions) ? 'opacity-50 cursor-not-allowed bg-slate-400 dark:bg-slate-700' : 'bg-primary-600 hover:bg-primary-500 hover:scale-105 hover:-translate-y-1 hover:shadow-glow-primary' }}"
                 {{ count($selectedAnswers) < count($questions) ? 'disabled' : '' }}
             >
                 <span wire:loading.remove>Lihat Profil Risiko Gue →</span>
