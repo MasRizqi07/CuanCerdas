@@ -6,6 +6,7 @@ use App\Models\VirtualPortfolio;
 use App\Services\PortfolioValuationService;
 use Carbon\Carbon;
 use Livewire\Component;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PortfolioDashboard extends Component
 {
@@ -49,10 +50,10 @@ class PortfolioDashboard extends Component
         foreach ($rangeResults as $dateStr => $result) {
             $date = Carbon::parse($dateStr);
             $dates[] = $date->format('d M');
-            $values[] = $result['value'];
+            $values[] = round((float) $result['value'], 2);
 
             if ($date->isSameDay($endDate)) {
-                $this->isDataClamped = $result['is_clamped'];
+                $this->isDataClamped = (bool) $result['is_clamped'];
             }
         }
 
@@ -61,11 +62,48 @@ class PortfolioDashboard extends Component
             'data' => $values
         ];
 
-        $this->currentValue = end($values) ?: $this->portfolio->initial_balance;
+        $this->currentValue = end($values) ?: (float) $this->portfolio->initial_balance;
         
         if ($this->portfolio->initial_balance > 0) {
-            $this->returnPercentage = (($this->currentValue - $this->portfolio->initial_balance) / $this->portfolio->initial_balance) * 100;
+            $this->returnPercentage = round((($this->currentValue - (float) $this->portfolio->initial_balance) / (float) $this->portfolio->initial_balance) * 100, 2);
         }
+    }
+
+    public function exportCsv(): StreamedResponse
+    {
+        $service = app(PortfolioValuationService::class);
+        $startDate = Carbon::parse($this->portfolio->started_at);
+        $endDate = Carbon::today();
+
+        $rangeResults = $service->valueOnDateRange($this->portfolio, $startDate, $endDate);
+        $initialBalance = (float) $this->portfolio->initial_balance;
+
+        $fileName = 'cuancerdas-simulasi-' . now()->format('Ymd-His') . '.csv';
+
+        return response()->streamDownload(function () use ($rangeResults, $initialBalance) {
+            $handle = fopen('php://output', 'w');
+            
+            // Header
+            fputcsv($handle, ['Tanggal', 'Nilai Portofolio (IDR)', 'Pertumbuhan / Return (%)', 'Status Data']);
+
+            foreach ($rangeResults as $date => $data) {
+                $val = (float) $data['value'];
+                $ret = $initialBalance > 0 ? round((($val - $initialBalance) / $initialBalance) * 100, 2) : 0;
+                $status = $data['is_clamped'] ? 'Clamped (Data Historis Maksimum)' : 'Normal NAV';
+
+                fputcsv($handle, [
+                    $date,
+                    number_format($val, 2, '.', ''),
+                    $ret . '%',
+                    $status,
+                ]);
+            }
+
+            fclose($handle);
+        }, $fileName, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"{$fileName}\"",
+        ]);
     }
 
     public function render()

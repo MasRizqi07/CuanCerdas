@@ -12,10 +12,17 @@
                 </p>
             </div>
             
-            <a href="{{ route('dashboard') }}" wire:navigate class="px-5 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-dark-surface border border-slate-200 dark:border-dark-border text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-2">
-                <span class="material-symbols-rounded text-[18px]">arrow_back</span>
-                Kembali ke Utama
-            </a>
+            <div class="flex items-center gap-3">
+                <button wire:click="exportCsv" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 border border-primary-200 dark:border-primary-800 hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors shadow-sm flex items-center gap-2">
+                    <span class="material-symbols-rounded text-[18px]">download</span>
+                    Export CSV
+                </button>
+
+                <a href="{{ route('dashboard') }}" wire:navigate class="px-5 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-dark-surface border border-slate-200 dark:border-dark-border text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-2">
+                    <span class="material-symbols-rounded text-[18px]">arrow_back</span>
+                    Kembali ke Utama
+                </a>
+            </div>
         </div>
 
         @if ($isDataClamped)

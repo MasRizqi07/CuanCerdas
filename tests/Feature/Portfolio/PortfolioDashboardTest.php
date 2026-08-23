@@ -72,4 +72,39 @@ class PortfolioDashboardTest extends TestCase
         $this->assertNotEmpty($chartData['data']);
         $this->assertEquals(1000000, $testable->get('currentValue'));
     }
+
+    public function test_portfolio_dashboard_can_export_csv(): void
+    {
+        $anchorDate = Carbon::parse('2023-01-02');
+        $asset = AssetCategory::create(['code' => 'pasar_uang', 'label' => 'Pasar Uang', 'description' => 'Desc']);
+        HistoricalNav::create(['asset_category_id' => $asset->id, 'date' => $anchorDate->toDateString(), 'nav_value' => 1000]);
+
+        $user = User::factory()->create();
+        RiskProfile::create([
+            'user_id' => $user->id,
+            'profile_type' => 'moderat',
+            'score' => 15,
+            'computed_at' => now(),
+        ]);
+
+        $portfolio = VirtualPortfolio::create([
+            'user_id' => $user->id,
+            'initial_balance' => 1000000,
+            'started_at' => Carbon::today()->subDays(2)->toDateString(),
+        ]);
+
+        PortfolioAllocation::create([
+            'portfolio_id' => $portfolio->id,
+            'asset_category_id' => $asset->id,
+            'percentage' => 100,
+            'amount_invested' => 1000000,
+        ]);
+
+        $response = Livewire::actingAs($user)
+            ->test(PortfolioDashboard::class)
+            ->call('exportCsv');
+
+        $response->assertFileDownloaded();
+    }
 }
+
