@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /simulation/
+Disallow: /quiz/
+Disallow: /recommendation
+Disallow: /learn/
+Disallow: /achievements
+Disallow: /leaderboard
+
+Sitemap: /sitemap.xml

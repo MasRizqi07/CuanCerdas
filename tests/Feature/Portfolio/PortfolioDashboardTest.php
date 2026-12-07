@@ -106,5 +106,52 @@ class PortfolioDashboardTest extends TestCase
 
         $response->assertFileDownloaded();
     }
-}
 
+    public function test_portfolio_dashboard_renders_chart_script_and_supports_range_switching(): void
+    {
+        $anchorDate = Carbon::parse('2023-01-02');
+        $asset = AssetCategory::create(['code' => 'pasar_uang', 'label' => 'Pasar Uang']);
+        HistoricalNav::create(['asset_category_id' => $asset->id, 'date' => $anchorDate->toDateString(), 'nav_value' => 1000]);
+        HistoricalNav::create(['asset_category_id' => $asset->id, 'date' => '2023-01-12', 'nav_value' => 1080]);
+
+        $user = User::factory()->create();
+        RiskProfile::create([
+            'user_id' => $user->id,
+            'profile_type' => 'moderat',
+            'score' => 15,
+            'computed_at' => now(),
+        ]);
+
+        $portfolio = VirtualPortfolio::create([
+            'user_id' => $user->id,
+            'initial_balance' => 1000000,
+            'started_at' => Carbon::today()->subDays(12)->toDateString(),
+        ]);
+
+        PortfolioAllocation::create([
+            'portfolio_id' => $portfolio->id,
+            'asset_category_id' => $asset->id,
+            'percentage' => 100,
+            'amount_invested' => 1000000,
+        ]);
+
+        $testable = Livewire::actingAs($user)
+            ->test(PortfolioDashboard::class)
+            ->assertSeeHtml('new window.Chart(')
+            ->assertSee('Data historis terbatas sampai');
+
+        $this->assertTrue($testable->get('isDataClamped'));
+        $this->assertEquals('2023-01-12', $testable->get('clampedUntilDate'));
+        $this->assertCount(13, $testable->get('chartData')['data']);
+
+        $testable->call('setRange', '7d')
+            ->assertSet('range', '7d')
+            ->assertDispatched('chartDataUpdated');
+
+        $this->assertCount(7, $testable->get('chartData')['data']);
+        $this->assertDatabaseHas('user_streaks', [
+            'user_id' => $user->id,
+            'current_streak' => 1,
+        ]);
+    }
+}

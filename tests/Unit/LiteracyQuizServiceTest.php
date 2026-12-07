@@ -27,7 +27,7 @@ class LiteracyQuizServiceTest extends TestCase
     {
         $user = User::factory()->create();
         $module = EducationModule::create(['title' => 'Test', 'content' => 'Test', 'order' => 1, 'category' => 'basics']);
-        
+
         $questions = [
             ['id' => 1, 'text' => 'Q1', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
             ['id' => 2, 'text' => 'Q2', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
@@ -52,7 +52,7 @@ class LiteracyQuizServiceTest extends TestCase
     {
         $user = User::factory()->create();
         $module = EducationModule::create(['title' => 'Test', 'content' => 'Test', 'order' => 1, 'category' => 'basics']);
-        
+
         $questions = [
             ['id' => 1, 'text' => 'Q1', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
             ['id' => 2, 'text' => 'Q2', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
@@ -79,5 +79,20 @@ class LiteracyQuizServiceTest extends TestCase
         $this->expectExceptionMessage('Data kuis tidak ditemukan atau rusak untuk module ini.');
 
         $this->service->submitQuiz($user, $module, [], []);
+    }
+
+    public function test_submit_quiz_rejects_invalid_option_value(): void
+    {
+        $user = User::factory()->create();
+        $module = EducationModule::create(['title' => 'Test', 'content' => 'Test', 'order' => 1, 'category' => 'basics']);
+        $questions = [
+            ['id' => 1, 'text' => 'Q1', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
+        ];
+        LiteracyQuiz::create(['module_id' => $module->id, 'questions' => $questions]);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Pilihan jawaban tidak valid.');
+
+        $this->service->submitQuiz($user, $module, $questions, [1 => 99]);
     }
 }

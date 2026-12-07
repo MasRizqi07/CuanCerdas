@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\RiskProfile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Volt\Volt;
@@ -57,8 +58,8 @@ class AuthenticationTest extends TestCase
     public function test_navigation_menu_can_be_rendered(): void
     {
         $user = User::factory()->create();
-        
-        \App\Models\RiskProfile::create([
+
+        RiskProfile::create([
             'user_id' => $user->id,
             'profile_type' => 'moderat',
             'score' => 15,

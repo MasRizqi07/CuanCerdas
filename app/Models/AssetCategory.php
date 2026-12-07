@@ -10,6 +10,7 @@ class AssetCategory extends Model
     protected $fillable = [
         'code',
         'label',
+        'description',
     ];
 
     public function allocationPresets(): HasMany

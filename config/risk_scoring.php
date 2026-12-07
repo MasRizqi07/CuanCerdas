@@ -42,7 +42,7 @@ return [
     'tiers' => [
         // total skor min 6 (6x1), max 24 (6x4)
         'konservatif' => ['min' => 6, 'max' => 11],
-        'moderat'     => ['min' => 12, 'max' => 18],
-        'agresif'     => ['min' => 19, 'max' => 24],
+        'moderat' => ['min' => 12, 'max' => 18],
+        'agresif' => ['min' => 19, 'max' => 24],
     ],
 ];

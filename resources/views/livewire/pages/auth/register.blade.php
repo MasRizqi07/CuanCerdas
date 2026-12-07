@@ -36,51 +36,47 @@ new #[Layout('layouts.guest')] class extends Component
     }
 }; ?>
 
-<div x-data="{ show: false }" x-init="setTimeout(() => show = true, 50)">
-    <form wire:submit="register">
+<div>
+    <form wire:submit="register" class="space-y-4">
         <!-- Name -->
-        <div class="transition-all duration-500 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'">
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input wire:model="name" id="name" class="block mt-1 w-full bg-white/50 dark:bg-black/20 focus:bg-white dark:focus:bg-black/50 transition-colors" type="text" name="name" required autofocus autocomplete="name" />
+        <div>
+            <x-input-label for="name" :value="__('Nama Lengkap')" />
+            <x-text-input wire:model="name" id="name" class="block mt-1 w-full" type="text" name="name" required autofocus autocomplete="name" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
-        <div class="mt-4 transition-all duration-500 delay-75 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'">
+        <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input wire:model="email" id="email" class="block mt-1 w-full bg-white/50 dark:bg-black/20 focus:bg-white dark:focus:bg-black/50 transition-colors" type="email" name="email" required autocomplete="username" />
+            <x-text-input wire:model="email" id="email" class="block mt-1 w-full" type="email" name="email" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <!-- Password -->
-        <div class="mt-4 transition-all duration-500 delay-150 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'">
+        <div>
             <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input wire:model="password" id="password" class="block mt-1 w-full bg-white/50 dark:bg-black/20 focus:bg-white dark:focus:bg-black/50 transition-colors"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
+            <x-text-input wire:model="password" id="password" class="block mt-1 w-full"
+                          type="password"
+                          name="password"
+                          required autocomplete="new-password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <!-- Confirm Password -->
-        <div class="mt-4 transition-all duration-500 delay-200 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input wire:model="password_confirmation" id="password_confirmation" class="block mt-1 w-full bg-white/50 dark:bg-black/20 focus:bg-white dark:focus:bg-black/50 transition-colors"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
+        <div>
+            <x-input-label for="password_confirmation" :value="__('Konfirmasi Password')" />
+            <x-text-input wire:model="password_confirmation" id="password_confirmation" class="block mt-1 w-full"
+                          type="password"
+                          name="password_confirmation" required autocomplete="new-password" />
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-6 transition-all duration-500 delay-300 transform" :class="show ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'">
-            <a class="underline text-sm hover:text-brand-600 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-colors" style="color: var(--color-text-secondary);" href="{{ route('login') }}" wire:navigate>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <a class="underline text-sm text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors" href="{{ route('login') }}" wire:navigate>
                 {{ __('Sudah punya akun?') }}
             </a>
 
-            <x-primary-button class="ms-4 transition-transform hover:scale-105" style="background-image: var(--gradient-brand); box-shadow: var(--shadow-glow-brand);">
+            <x-primary-button>
                 {{ __('Daftar') }}
             </x-primary-button>
         </div>

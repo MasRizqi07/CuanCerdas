@@ -1,7 +1,7 @@
 /* --------------------------------------------------------------------------
-   Google Fonts: Outfit (Display) & Inter (Sans)
+   Google Fonts: Plus Jakarta Sans (Display) & Inter (Body & Tabular Figures)
    -------------------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 /* Import Tailwind & Tokens */
 @import "./tokens.css";
@@ -13,38 +13,48 @@
    Base Styles
    -------------------------------------------------------------------------- */
 @layer base {
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply font-sans bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+    overflow-x: clip;
   }
-  
+
   .dark body {
     @apply bg-dark-bg text-slate-100;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Custom Utilities (Glassmorphism & Shadows)
+   Custom Surface & Semantic Utilities
    -------------------------------------------------------------------------- */
 .glass {
-  @apply bg-white/70 backdrop-blur-md border border-white/50;
+  @apply bg-white/85 backdrop-blur-md border border-slate-200/80;
 }
 .dark .glass {
-  @apply bg-dark-surface/70 border-dark-border/50;
+  @apply bg-dark-surface/85 border-white/10;
 }
 
 .glass-card {
-  @apply bg-white/70 backdrop-blur-md border border-white/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+  @apply bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.06)];
 }
 .dark .glass-card {
-  @apply bg-dark-surface/70 border-dark-border/50 shadow-[0_8px_30px_rgb(0,0,0,0.2)];
+  @apply bg-dark-surface/95 border-white/10 shadow-[0_4px_16px_rgba(0,0,0,0.35)];
 }
 
 .shadow-glow-primary {
-  @apply shadow-[0_0_20px_rgba(99,102,241,0.4)];
+  @apply shadow-[0_0_20px_rgba(99,102,241,0.35)];
 }
 
 .shadow-glow-accent {
-  @apply shadow-[0_0_20px_rgba(34,197,94,0.4)];
+  @apply shadow-[0_0_20px_rgba(34,197,94,0.35)];
+}
+
+.shadow-glow-risk {
+  @apply shadow-[0_0_20px_rgba(239,68,68,0.35)];
 }
 
 .text-growth-positive {
@@ -52,5 +62,5 @@
 }
 
 .text-growth-negative {
-  @apply text-red-600 dark:text-red-400 font-bold;
+  @apply text-risk-600 dark:text-risk-400 font-bold;
 }

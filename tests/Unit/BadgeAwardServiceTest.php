@@ -39,7 +39,7 @@ class BadgeAwardServiceTest extends TestCase
     {
         $user = User::factory()->create();
         $badge = Badge::create(['code' => 'first_quiz', 'name' => 'First Quiz', 'description' => 'Did a quiz', 'icon' => '🎯']);
-        
+
         UserBadge::create([
             'user_id' => $user->id,
             'badge_id' => $badge->id,

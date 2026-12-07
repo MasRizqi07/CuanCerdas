@@ -5,65 +5,89 @@ namespace App\Livewire\Portfolio;
 use App\Models\AllocationPreset;
 use App\Models\PortfolioAllocation;
 use App\Models\VirtualPortfolio;
+use App\Services\BadgeAwardService;
+use App\Services\LeaderboardService;
+use App\Services\PortfolioTransactionService;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class StartSimulation extends Component
 {
-    public int $initialBalance = 1000000;
-    
-    public function mount()
+    /** @var int|float|string|null */
+    public $initialBalance = 1000000;
+
+    public function mount(): void
     {
-        // Redirect jika sudah punya portofolio (US-D1 AC2)
         if (auth()->user()->virtualPortfolio) {
             $this->redirect(route('simulation.dashboard'), navigate: true);
         }
     }
 
-    public function start()
-    {
+    public function start(
+        BadgeAwardService $badgeService,
+        PortfolioTransactionService $transactionService,
+        LeaderboardService $leaderboardService,
+    ): void {
         $this->validate([
             'initialBalance' => 'required|numeric|min:100000|max:100000000',
+        ], [
+            'initialBalance.required' => 'Modal awal wajib diisi.',
+            'initialBalance.numeric' => 'Modal awal harus berupa angka.',
+            'initialBalance.min' => 'Modal awal minimal Rp 100.000.',
+            'initialBalance.max' => 'Modal awal maksimal Rp 100.000.000.',
         ]);
 
         $user = auth()->user();
-        
-        // Ambil rekomendasi alokasi
+
+        if (! $user->riskProfile) {
+            $this->redirect(route('quiz.risk-profile'), navigate: true);
+
+            return;
+        }
+
+        $balance = round((float) $this->initialBalance, 2);
         $presets = AllocationPreset::forProfile($user->riskProfile->profile_type)->get();
-        
+
         if ($presets->isEmpty()) {
             session()->flash('error', 'Rekomendasi alokasi tidak ditemukan untuk profil Anda.');
+
             return;
         }
 
         try {
-            \Illuminate\Support\Facades\DB::transaction(function () use ($user, $presets) {
-                // Buat portofolio
+            $portfolio = DB::transaction(function () use ($user, $presets, $balance, $transactionService): VirtualPortfolio {
                 $portfolio = VirtualPortfolio::create([
                     'user_id' => $user->id,
-                    'initial_balance' => $this->initialBalance,
+                    'initial_balance' => $balance,
+                    'net_contributed' => $balance,
                     'started_at' => now()->toDateString(),
                 ]);
 
-                // Buat alokasi
                 foreach ($presets as $preset) {
                     PortfolioAllocation::create([
                         'portfolio_id' => $portfolio->id,
                         'asset_category_id' => $preset->asset_category_id,
                         'percentage' => $preset->percentage,
-                        'amount_invested' => ($this->initialBalance * $preset->percentage) / 100,
+                        'amount_invested' => round(($balance * $preset->percentage) / 100, 2),
                     ]);
                 }
+
+                $transactionService->ensureInitialTransaction($portfolio);
+
+                return $portfolio;
             });
 
-            // Phase 8: Badge portofolio pertama
-            app(\App\Services\BadgeAwardService::class)->award($user, 'first_portfolio');
+            $user->unsetRelation('virtualPortfolio');
+            $badgeService->award($user, 'first_portfolio');
+            $leaderboardService->clearCache();
 
             $this->redirect(route('simulation.dashboard'), navigate: true);
-        } catch (\Illuminate\Database\QueryException $e) {
+        } catch (QueryException) {
             session()->flash('info', 'Anda sudah memiliki portofolio aktif.');
             $this->redirect(route('simulation.dashboard'), navigate: true);
         } catch (\Exception $e) {
-            session()->flash('error', 'Gagal memulai simulasi: ' . $e->getMessage());
+            session()->flash('error', 'Gagal memulai simulasi: '.$e->getMessage());
         }
     }
 

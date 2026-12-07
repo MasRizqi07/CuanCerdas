@@ -95,4 +95,27 @@ class StartSimulationTest extends TestCase
             ->test(StartSimulation::class)
             ->assertRedirect(route('simulation.dashboard'));
     }
+
+    public function test_start_simulation_validates_balance_bounds_and_empty_input(): void
+    {
+        $user = User::factory()->create();
+        RiskProfile::create([
+            'user_id' => $user->id,
+            'profile_type' => 'moderat',
+            'score' => 15,
+            'computed_at' => now(),
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(StartSimulation::class)
+            ->set('initialBalance', '')
+            ->call('start')
+            ->assertHasErrors(['initialBalance' => 'required']);
+
+        Livewire::actingAs($user)
+            ->test(StartSimulation::class)
+            ->set('initialBalance', 50000)
+            ->call('start')
+            ->assertHasErrors(['initialBalance' => 'min']);
+    }
 }

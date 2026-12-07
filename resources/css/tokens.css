@@ -1,10 +1,9 @@
 /* ==========================================================================
    CuanCerdas Design Tokens — Tailwind v4
-   Updated for Premium Gen-Z UI/UX Design
    ========================================================================== */
 
 @theme {
-  /* Vibrant Indigo (Trust & Tech) */
+  /* Brand Indigo (Trust & Tech) */
   --color-primary-50: #eef2ff;
   --color-primary-100: #e0e7ff;
   --color-primary-200: #c7d2fe;
@@ -16,7 +15,7 @@
   --color-primary-800: #3730a3;
   --color-primary-900: #312e81;
 
-  /* Neon Green (Growth & Cuan) */
+  /* Growth Green (Cuan & Positive Return) */
   --color-accent-50: #f0fdf4;
   --color-accent-100: #dcfce7;
   --color-accent-200: #bbf7d0;
@@ -28,30 +27,42 @@
   --color-accent-800: #166534;
   --color-accent-900: #14532d;
 
-  /* Dark Mode specific colors */
-  --color-dark-bg: #0f172a;
-  --color-dark-surface: #1e293b;
-  --color-dark-border: #334155;
+  /* Risk / Danger Red (Negative Return & Destructive Actions) */
+  --color-risk-50: #fef2f2;
+  --color-risk-100: #fee2e2;
+  --color-risk-200: #fecaca;
+  --color-risk-300: #fca5a5;
+  --color-risk-400: #f87171;
+  --color-risk-500: #ef4444;
+  --color-risk-600: #dc2626;
+  --color-risk-700: #b91c1c;
+  --color-risk-800: #991b1b;
+  --color-risk-900: #7f1d1d;
+
+  /* Dark Mode Surfaces (Navy-slate depth, non-pure-black) */
+  --color-dark-bg: #0c1222;
+  --color-dark-surface: #151b2e;
+  --color-dark-border: #26314a;
 
   /* Breakpoints */
   --breakpoint-xs: 320px;
 
-  /* Fonts */
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Outfit', sans-serif;
+  /* Fonts (Plus Jakarta Sans + Inter per Design System) */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   /* Custom Animations */
-  --animate-fade-in-up: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in-up: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-soft: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 @keyframes fadeInUp {
-  0% { opacity: 0; transform: translateY(30px); }
+  0% { opacity: 0; transform: translateY(20px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+  50% { transform: translateY(-10px); }
 }

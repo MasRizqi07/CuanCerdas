@@ -8,7 +8,9 @@ use Livewire\Component;
 class AllocationSummary extends Component
 {
     public array $allocations = [];
+
     public string $profileType = '';
+
     public bool $hasData = false;
 
     public function mount(): void
@@ -23,10 +25,10 @@ class AllocationSummary extends Component
 
             if ($presets->isNotEmpty()) {
                 $this->hasData = true;
-                $this->allocations = $presets->map(fn($p) => [
-                    'category' => $p->assetCategory->label,
-                    'code' => $p->assetCategory->code,
-                    'percentage' => $p->percentage,
+                $this->allocations = $presets->map(fn (AllocationPreset $preset): array => [
+                    'category' => $preset->assetCategory->label,
+                    'code' => $preset->assetCategory->code,
+                    'percentage' => $preset->percentage,
                 ])->toArray();
             }
         }

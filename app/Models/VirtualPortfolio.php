@@ -11,6 +11,7 @@ class VirtualPortfolio extends Model
     protected $fillable = [
         'user_id',
         'initial_balance',
+        'net_contributed',
         'started_at',
     ];
 
@@ -18,8 +19,14 @@ class VirtualPortfolio extends Model
     {
         return [
             'initial_balance' => 'decimal:2',
+            'net_contributed' => 'decimal:2',
             'started_at' => 'date',
         ];
+    }
+
+    public function effectiveCapital(): float
+    {
+        return (float) ($this->net_contributed ?? $this->initial_balance);
     }
 
     public function user(): BelongsTo
@@ -35,5 +42,10 @@ class VirtualPortfolio extends Model
     public function valueCache(): HasMany
     {
         return $this->hasMany(PortfolioValueCache::class, 'portfolio_id');
+    }
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(PortfolioTransaction::class, 'portfolio_id');
     }
 }

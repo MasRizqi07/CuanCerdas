@@ -99,4 +99,34 @@ class ModuleQuizTest extends TestCase
             'user_id' => $user->id,
         ]);
     }
+
+    public function test_retake_resets_score_passed_and_answers(): void
+    {
+        $user = User::factory()->create();
+        $module = EducationModule::create([
+            'title' => 'Reksadana Basics',
+            'content' => 'Test Content',
+            'order' => 1,
+            'category' => 'basics',
+        ]);
+
+        LiteracyQuiz::create([
+            'module_id' => $module->id,
+            'questions' => [
+                ['id' => 1, 'text' => 'Q1', 'correct_option' => 1, 'options' => [['value' => 1, 'label' => 'A'], ['value' => 2, 'label' => 'B']]],
+            ],
+        ]);
+
+        $testable = Livewire::actingAs($user)
+            ->test(ModuleQuiz::class, ['module' => $module])
+            ->call('selectAnswer', 1, 1)
+            ->call('submit')
+            ->assertSet('score', 100)
+            ->assertSet('passed', true)
+            ->call('retake');
+
+        $this->assertNull($testable->get('score'));
+        $this->assertFalse($testable->get('passed'));
+        $this->assertEmpty($testable->get('answers'));
+    }
 }

@@ -1,113 +1,81 @@
-# CuanCerdas - Robo-Advisor & Simulasi Edukasi Finansial Gen-Z
+# CuanCerdas — Robo-Advisor Simulasi & Edukasi Finansial Gen-Z
 
-CuanCerdas adalah platform terpadu yang dirancang khusus untuk generasi Z di Indonesia, bertujuan untuk meningkatkan literasi keuangan lewat modul edukasi yang engaging, penilaian profil risiko yang dinamis, rekomendasi alokasi aset ala robo-advisor, dan simulasi investasi virtual yang realistis tanpa menggunakan uang nyata.
-
-Dibangun dengan antarmuka **Premium Glassmorphism** bergaya modern, CuanCerdas tidak hanya berfokus pada fitur yang kaya, tapi juga pengalaman pengguna yang sangat *smooth* dan _aesthetic_.
+CuanCerdas adalah platform web full-stack terpadu untuk generasi Z Indonesia dalam mempelajari manajemen risiko, diversifikasi aset ala robo-advisor, dan simulasi investasi virtual berbasis data historis pasar keuangan Indonesia — 100% bebas risiko uang nyata.
 
 ---
 
-## 🚀 Fitur Utama
+## Fitur Utama
 
-- **Dashboard Portofolio Virtual**: Lacak "uang virtual" yang dialokasikan di berbagai instrumen (Pasar Uang, Obligasi, Saham) berdasarkan data pertumbuhan NAV (Net Asset Value) historis.
-- **Modul Edukasi Terstruktur**: Belajar dari dasar-dasar keuangan hingga strategi lanjutan. Mendukung *progress tracking* (progres pengguna) secara individual.
-- **Kuis Profil Risiko**: Sistem tanya jawab interaktif untuk menentukan profil investor (Konservatif, Moderat, atau Agresif) dengan algoritma penilaian otomatis.
-- **Rekomendasi Robo-Advisor (Alokasi Aset)**: Dapatkan rekomendasi pembagian investasi (Saham vs Obligasi vs Pasar Uang) yang paling pas dengan toleransi risikomu, disajikan lewat _Doughnut chart_ interaktif.
-- **Desain UI/UX Premium Gen-Z**: Mengadopsi _dark mode/light mode_ native, Tailwind CSS v4, efek *glassmorphism* (`backdrop-blur`), dan micro-interactions modern.
-- **Sistem Pengaturan Profil (Settings)**: Manajemen akun, pembaruan kata sandi, dan penghapusan akun menggunakan integrasi komponen profil Laravel Breeze yang sudah dirombak desainnya.
+- **Kuis Profil Risiko & Rekomendasi Robo-Advisor**: Pemetaan toleransi risiko (Konservatif, Moderat, Agresif) dengan visualisasi Doughnut Chart & target alokasi aset.
+- **Dashboard Portofolio Virtual**: Pelacakan valuasi harian portofolio berdasarkan replay data historis NAV (Pasar Uang BI Rate, Obligasi `XISI.JK`, dan Saham `^JKSE`), filter rentang `7 Hari / 30 Hari / Semua`, serta ekspor laporan CSV.
+- **Arus Kas & Transaksi Virtual (`/simulation/transactions`)**: Simulasi top-up modal (DCA) dan penarikan dana virtual dengan pencatatan buku besar transaksi (`portfolio_transactions`), filter riwayat, serta ekspor CSV transaksi.
+- **Akademi Cuan (`/learn`)**: 6 modul edukasi finansial terstruktur lengkap dengan kuis literasi dan pelacakan progres.
+- **Gamifikasi & Papan Peringkat (`/achievements` & `/leaderboard`)**: 6 pencapaian badge, streak harian & rekor terbaik, daftar misi investasi, dan papan peringkat simulasi yang menyamarkan nama demi privasi.
+- **Pusat Bantuan & Halaman Legal (`/help`, `/terms`, `/privacy`)**: FAQ interaktif dengan pencarian & filter kategori, ketentuan penggunaan simulasi, dan kebijakan privasi.
+- **Production Readiness**: Security headers middleware, rate limiting, custom error pages (`403/404/419/429/500/503`), health endpoint (`/health`), sitemap XML (`/sitemap.xml`), dan konfigurasi container Docker.
 
 ---
 
-## 🛠 Teknologi yang Digunakan
+## Tech Stack
 
 - **Backend**: Laravel 13 (PHP 8.3+)
-- **Frontend / Fullstack**: Laravel Livewire v3 & Volt (Kombinasi SPA-like behavior via `wire:navigate`)
-- **Styling**: Tailwind CSS v4 (Sistem utility murni tanpa plugin eksternal berlebihan, fully custom variables di `app.css` & `tokens.css`)
-- **Database**: SQLite (Default, sangat mudah untuk setup lokal)
-- **Data Visualization**: Chart.js (Untuk grafik performa portofolio dan grafik alokasi aset)
-- **Dev Tools**: Vite (Hot Module Replacement)
+- **Frontend**: Livewire 3 & Volt (`wire:navigate`), Alpine.js, Chart.js
+- **Styling**: Tailwind CSS v4 + Design Tokens (`Plus Jakarta Sans` & `Inter`, Light/Dark Mode)
+- **Database**: SQLite (default lokal) atau PostgreSQL/MySQL untuk deployment cloud
+- **Quality & Build**: PHPUnit 12, Laravel Pint, Vite 8
 
 ---
 
-## 💻 Cara Menjalankan Project (Local Development)
+## Menjalankan Secara Lokal
 
-Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi secara lokal di komputermu:
-
-### 1. Kebutuhan Sistem
-- PHP >= 8.3
-- Composer
-- Node.js (direkomendasikan v18+ atau v20/v22)
-- Ekstensi PHP SQLite (jika menggunakan database bawaan)
-
-### 2. Instalasi
-1. Clone repositori ini:
-   ```bash
-   git clone https://github.com/MasRizqi07/CuanCerdas.git cuancerdas
-   cd cuancerdas
-   ```
-
-2. Salin file environment dan generate *application key*:
+1. Salin environment dan generate application key:
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
 
-3. Instal dependencies Composer dan NPM:
+2. Instal dependensi & bangun aset frontend:
    ```bash
    composer install
    npm install
+   npm run build
    ```
 
-### 3. Migrasi & Data Seeder
-Aplikasi ini sudah dilengkapi dengan _seeder_ lengkap yang berisi data historis *NAV* untuk simulasi, soal kuis profil risiko, dan materi modul edukasi.
-Jalankan perintah ini:
+3. Jalankan migrasi dan seeder (idempoten):
+   ```bash
+   php artisan migrate --seed
+   ```
+
+4. Jalankan server pengembangan:
+   ```bash
+   composer run dev
+   ```
+   Akses di `http://127.0.0.1:8000`.
+
+---
+
+## Menjalankan Quality Assurance
+
 ```bash
-php artisan migrate:fresh --seed
+./vendor/bin/pint --test
+php artisan test
+npm run build
 ```
 
 ---
 
-## 📊 Sumber Data Historis NAV
+## Production Deploy (Docker)
 
-Data historis NAV yang digunakan untuk simulasi portofolio investasi merupakan data historis riil dari instrumen & indikator pasar keuangan Indonesia:
-- **Pasar Uang (`pasar_uang`)**: Berbasis tingkat suku bunga acuan Bank Indonesia (BI Rate 6.00% p.a.) yang di-compound secara harian pada hari kerja bursa.
-- **Obligasi (`obligasi`)**: Berbasis data historis harga pasar harian Premier ETF Indonesia Sovereign Bond (`XISI.JK`) dari Bursa Efek Indonesia (IDX) via Yahoo Finance, dinormalisasi ke basis awal 1000.00.
-- **Saham & Campuran (`saham_campuran`)**: Berbasis data historis harian Indeks Harga Saham Gabungan (`^JKSE` / IHSG) dari Bursa Efek Indonesia (IDX) via Yahoo Finance, dinormalisasi ke basis awal 1000.00.
+Proyek sudah dilengkapi `Dockerfile` multi-stage (`node:22-alpine` + `php:8.3-apache`) dan `docker/entrypoint.sh` yang otomatis menjalankan migrasi, seeding idempoten, serta cache konfigurasi/rute/view saat boot:
 
-### Reproduksi & Pembaruan Data
-Script transformasi data tersedia di repository untuk memastikan proses pengumpulan data bersifat *reproducible*:
 ```bash
-# Mengunduh & mentransformasi data publik terbaru menjadi historical_navs.csv
-python database/seeders/data/transform_historical_data.py
-
-# Re-seed database dengan data baru
-php artisan migrate:fresh --seed
+docker build -t cuancerdas:latest .
+docker run -d -p 8080:80 \
+  -e APP_ENV=production \
+  -e APP_DEBUG=false \
+  -e APP_KEY="base64:YOUR_GENERATED_KEY" \
+  -e APP_URL="https://domainkamu.com" \
+  cuancerdas:latest
 ```
 
-### 4. Menjalankan Server
-Buka dua instance terminal secara bersamaan.
-
-**Terminal 1 (Backend - PHP Laravel):**
-```bash
-php artisan serve
-```
-
-**Terminal 2 (Frontend - Vite Tailwind):**
-```bash
-npm run dev
-```
-
-Sekarang kamu bisa mengakses aplikasinya melalui peramban (browser) di **`http://localhost:8000`** atau **`http://127.0.0.1:8000`**.
-
----
-
-## 🎨 Tentang Pembaruan UI/UX (Redesign & Refactoring)
-
-Seluruh halaman _blade views_ telah di-_refactor_ penuh dari _layout_ standar menjadi **Gen-Z Premium Design System**:
-1. **Sistem Warna Baru (Vibrant Indigo & Neon Green)**: Diinisialisasi di root file `resources/css/app.css` dengan Tailwind v4 custom utilities (`.glass`, `.glass-card`, `.shadow-glow-primary`).
-2. **Dark Mode Flawless**: Tombol interaktif yang menyuntikkan kelas `.dark` langsung ke root `<html>` (disinkronisasi dengan preferensi sistem/OS `window.matchMedia` dan `localStorage`).
-3. **Komponen Navigasi Mengambang (Floating/Sticky Glass Nav)**.
-4. **Halaman Otentikasi dan Dasbor Penuh Animasi**: Menambahkan transisi masuk secara _lazy-load_ dengan alpine.js (`x-data="{ show: false }"`).
-5. **Form Elements**: Input, textarea, error messages telah dirombak penuh ke Tailwind classes baru tanpa menimpa logika validasi backend Livewire Volt.
-
----
-**Happy Coding & Keep Investing! 💸📈**
+Endpoint kesiapan produksi tersedia di `/health` dan `/up`.

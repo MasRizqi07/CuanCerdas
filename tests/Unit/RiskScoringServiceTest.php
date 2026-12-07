@@ -16,7 +16,7 @@ class RiskScoringServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new RiskScoringService();
+        $this->service = new RiskScoringService;
     }
 
     /** Helper: build answers array with same score for all questions */
@@ -26,6 +26,7 @@ class RiskScoringServiceTest extends TestCase
         foreach (config('risk_scoring.questions') as $q) {
             $answers[$q['id']] = $scorePerQuestion;
         }
+
         return $answers;
     }
 
@@ -130,5 +131,15 @@ class RiskScoringServiceTest extends TestCase
 
         $this->expectException(\InvalidArgumentException::class);
         $this->service->submitQuiz($user, []);
+    }
+
+    public function test_submit_quiz_rejects_tampered_option_score(): void
+    {
+        $user = User::factory()->create();
+        $answers = $this->uniformAnswers(2);
+        $answers[1] = 99;
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->service->submitQuiz($user, $answers);
     }
 }
