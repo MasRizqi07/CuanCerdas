@@ -255,7 +255,7 @@ class PortfolioValuationService
             $anchor = HistoricalNav::min('date');
 
             if (! $anchor) {
-                throw new \RuntimeException('historical_navs kosong — seeder belum dijalankan.');
+                throw new \RuntimeException('historical_navs kosong: seeder belum dijalankan.');
             }
 
             $this->cachedAnchorDate = Carbon::parse($anchor)->toDateString();

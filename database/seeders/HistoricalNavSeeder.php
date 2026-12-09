@@ -15,7 +15,7 @@ class HistoricalNavSeeder extends Seeder
         if (! file_exists($csvPath)) {
             throw new \RuntimeException(
                 'historical_navs.csv tidak ditemukan di '.$csvPath.'. '.
-                'File ini harus disiapkan manual dari data publik (Bareksa/OJK/BI) — lihat PRD §9. '.
+                'File ini harus disiapkan manual dari data publik (Bareksa/OJK/BI), lihat PRD §9. '.
                 'Skema CSV: asset_category,date,nav_value'
             );
         }

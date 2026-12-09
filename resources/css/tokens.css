@@ -1,9 +1,4 @@
-/* ==========================================================================
-   CuanCerdas Design Tokens — Tailwind v4
-   ========================================================================== */
-
 @theme {
-  /* Brand Indigo (Trust & Tech) */
   --color-primary-50: #eef2ff;
   --color-primary-100: #e0e7ff;
   --color-primary-200: #c7d2fe;
@@ -15,7 +10,6 @@
   --color-primary-800: #3730a3;
   --color-primary-900: #312e81;
 
-  /* Growth Green (Cuan & Positive Return) */
   --color-accent-50: #f0fdf4;
   --color-accent-100: #dcfce7;
   --color-accent-200: #bbf7d0;
@@ -27,7 +21,6 @@
   --color-accent-800: #166534;
   --color-accent-900: #14532d;
 
-  /* Risk / Danger Red (Negative Return & Destructive Actions) */
   --color-risk-50: #fef2f2;
   --color-risk-100: #fee2e2;
   --color-risk-200: #fecaca;
@@ -39,30 +32,58 @@
   --color-risk-800: #991b1b;
   --color-risk-900: #7f1d1d;
 
-  /* Dark Mode Surfaces (Navy-slate depth, non-pure-black) */
   --color-dark-bg: #0c1222;
   --color-dark-surface: #151b2e;
   --color-dark-border: #26314a;
 
-  /* Breakpoints */
   --breakpoint-xs: 320px;
 
-  /* Fonts (Plus Jakarta Sans + Inter per Design System) */
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-  /* Custom Animations */
-  --animate-fade-in-up: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-soft: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in-up: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+:root {
+  --color-surface-white: #ffffff;
+  --color-chart-line: #4f46e5;
+  --color-chart-positive: #15803d;
+  --color-chart-negative: #dc2626;
+  --color-chart-amber: #d97706;
+  --color-chart-secondary: #6366f1;
+  --color-chart-accent-alt: #0f766e;
+  --color-chart-text: #475569;
+  --color-chart-grid: #e2e8f0;
+  --color-chart-point-bg: #ffffff;
+  --color-chart-tooltip-bg: rgba(255, 255, 255, 0.96);
+  --color-chart-tooltip-title: #0f172a;
+  --color-chart-tooltip-body: #475569;
+  --color-chart-tooltip-border: #cbd5e1;
+}
+
+.dark {
+  --color-chart-line: #818cf8;
+  --color-chart-positive: #4ade80;
+  --color-chart-negative: #f87171;
+  --color-chart-amber: #fbbf24;
+  --color-chart-secondary: #a5b4fc;
+  --color-chart-accent-alt: #2dd4bf;
+  --color-chart-text: #cbd5e1;
+  --color-chart-grid: #26314a;
+  --color-chart-point-bg: #151b2e;
+  --color-chart-tooltip-bg: rgba(15, 23, 42, 0.96);
+  --color-chart-tooltip-title: #f8fafc;
+  --color-chart-tooltip-body: #cbd5e1;
+  --color-chart-tooltip-border: #334155;
 }
 
 @keyframes fadeInUp {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

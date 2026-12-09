@@ -16,29 +16,29 @@ class EducationModuleSeeder extends Seeder
                 'category' => 'investasi_dasar',
                 'order' => 1,
                 'content' => <<<'MD'
-## Reksadana: Investasi Bareng-bareng 🤝
+## Reksadana: Investasi Kolektif untuk Pemula
 
-Bayangin lo mau investasi, tapi duitnya belum cukup buat beli saham satu-satu atau obligasi sendiri. Nah, reksadana itu solusinya.
+Bayangkan kamu ingin berinvestasi, tetapi dana belum cukup untuk membeli banyak saham atau obligasi satu per satu. Reksadana dibuat untuk menjembatani kebutuhan itu.
 
-### Gimana Cara Kerjanya?
+### Cara Kerja Reksadana
 
-Reksadana itu kayak **patungan investasi**. Lo dan banyak investor lain kumpulin duit bareng, terus diserahin ke **Manajer Investasi** (MI) yang profesional buat dikelola. MI ini yang nentuin beli saham apa, obligasi mana, atau instrumen apa yang cocok.
+Reksadana bekerja seperti **patungan investasi**. Dana dari banyak investor dikumpulkan lalu dikelola oleh **Manajer Investasi** (MI) berlisensi. MI bertugas memilih saham, obligasi, atau instrumen pasar uang sesuai mandat produknya.
 
-### Jenis-jenis Reksadana
+### Tiga Jenis Utama Reksadana
 
-1. **Pasar Uang** — Paling aman, return-nya stabil tapi kecil. Cocok buat dana darurat atau duit yang butuh dipakai dalam waktu dekat.
-2. **Obligasi (Pendapatan Tetap)** — Mayoritas duitnya ditaruh di surat utang. Risiko menengah, return lebih tinggi dari pasar uang.
-3. **Saham & Campuran** — Return paling tinggi, tapi risikonya juga paling besar. Cocok buat investasi jangka panjang (3+ tahun).
+1. **Pasar Uang:** Risiko paling rendah dengan pergerakan stabil dan imbal hasil moderat. Cocok untuk dana darurat atau kebutuhan jangka pendek.
+2. **Obligasi (Pendapatan Tetap):** Mayoritas dana ditempatkan pada surat utang negara maupun korporasi. Risiko menengah dengan imbal hasil lebih tinggi daripada pasar uang.
+3. **Saham & Campuran:** Potensi imbal hasil paling tinggi sekaligus fluktuasi paling besar. Cocok untuk target jangka panjang (di atas 3 tahun).
 
-### Kenapa Cocok buat Pemula?
+### Kelebihan bagi Investor Pemula
 
-- **Modal kecil** — bisa mulai dari Rp10.000
-- **Dikelola profesional** — lo nggak perlu jadi analis saham sendiri
-- **Diversifikasi otomatis** — duit lo disebar ke banyak instrumen, jadi risikonya lebih terkontrol
+- **Modal terjangkau:** Banyak produk bisa dimulai dari Rp10.000.
+- **Dikelola profesional:** Kamu tidak harus menganalisis laporan keuangan tiap emiten sendiri.
+- **Diversifikasi otomatis:** Dana disebar ke banyak instrumen sehingga risiko terkonsentrasi berkurang.
 
-### Yang Perlu Lo Inget ⚠️
+### Hal Penting yang Perlu Diingat
 
-Reksadana bukan deposito — nilainya bisa naik-turun. Tapi selama lo paham tujuan dan jangka waktunya, fluktuasi itu normal dan bukan alasan panik.
+Reksadana bukan deposito; nilainya bisa naik dan turun mengikuti pasar. Selama tujuan dan jangka waktunya jelas, fluktuasi harian adalah hal wajar dan bukan alasan untuk panik.
 MD,
                 'quiz' => [
                     ['id' => 1, 'text' => 'Apa fungsi utama Manajer Investasi di reksadana?', 'correct_option' => 2, 'options' => [
@@ -63,33 +63,33 @@ MD,
                 'category' => 'strategi',
                 'order' => 2,
                 'content' => <<<'MD'
-## Diversifikasi: Jangan Taruh Semua Telur di Satu Keranjang 🥚🧺
+## Diversifikasi: Jangan Taruh Semua Telur di Satu Keranjang
 
-Pernah denger pepatah itu? Di dunia investasi, ini bukan cuma pepatah — ini strategi yang serius.
+Di dunia investasi, pepatah ini adalah prinsip manajemen risiko yang nyata dan langsung memengaruhi ketahanan portofoliomu.
 
 ### Apa itu Diversifikasi?
 
-Diversifikasi artinya **menyebar investasi lo ke berbagai jenis aset** supaya risiko nggak menumpuk di satu tempat. Kalau satu investasi turun, yang lain bisa bantu "menahan" kerugian.
+Diversifikasi berarti **menyebar dana ke beberapa kelas aset berbeda** supaya risiko tidak menumpuk di satu titik. Ketika satu aset sedang turun, aset lain yang lebih stabil membantu menahan penurunan total nilai portofolio.
 
-### Contoh Sederhana
+### Perbandingan Sederhana
 
-Bayangin lo punya Rp10 juta:
-- ❌ **Tanpa diversifikasi:** Taruh semua Rp10 juta di saham satu perusahaan. Kalau perusahaan itu bangkrut? Habis.
-- ✅ **Dengan diversifikasi:** Rp4 juta di pasar uang, Rp3 juta di obligasi, Rp3 juta di reksadana saham. Kalau saham turun 20%, kerugian lo "cuma" Rp600.000 — bukan Rp2 juta.
+Misalnya kamu memiliki modal Rp10 juta:
+- **Tanpa diversifikasi:** Seluruh Rp10 juta masuk ke saham satu perusahaan. Jika perusahaan tersebut gagal bayar atau turun tajam, dampaknya langsung mengenai seluruh modal.
+- **Dengan diversifikasi:** Rp4 juta di pasar uang, Rp3 juta di obligasi, dan Rp3 juta di reksadana saham. Jika saham turun 20%, penurunan portofolio berada di kisaran Rp600.000, bukan Rp2 juta.
 
-### Diversifikasi ≠ Jaminan Untung
+### Diversifikasi Bukan Jaminan Untung
 
-Penting banget: diversifikasi **bukan berarti lo pasti untung**. Tujuannya adalah **mengurangi dampak kerugian** dari satu aset terhadap keseluruhan portofolio lo.
+Perlu dipahami bahwa diversifikasi **tidak menjamin selalu untung**. Fungsinya adalah **membatasi dampak penurunan** dari satu aset terhadap keseluruhan portofolio.
 
-### Tipe Diversifikasi
+### Tiga Dimensi Diversifikasi
 
-1. **Antar kelas aset** — campurin saham, obligasi, pasar uang
-2. **Dalam satu kelas aset** — beli reksadana yang isinya banyak saham, bukan cuma satu
-3. **Berdasarkan waktu** — investasi rutin tiap bulan (dollar cost averaging), bukan lump sum sekali
+1. **Antar kelas aset:** Menggabungkan pasar uang, obligasi, dan saham.
+2. **Di dalam satu kelas aset:** Memilih reksadana berisi banyak saham dari berbagai sektor, bukan satu emiten saja.
+3. **Berdasarkan waktu:** Menyetor rutin tiap bulan (Dollar Cost Averaging) alih-alih masuk seluruhnya pada satu hari.
 
-### Takeaway 💡
+### Inti Pelajaran
 
-Diversifikasi itu bukan soal "takut rugi" — tapi soal **mengelola risiko secara cerdas**. Lo tetap bisa ambil risiko, tapi dengan cara yang terukur.
+Diversifikasi bukan tanda takut rugi, melainkan cara **mengelola risiko secara terukur**. Kamu tetap bisa mengejar pertumbuhan tanpa mempertaruhkan seluruh tabungan pada satu skenario.
 MD,
                 'quiz' => [
                     ['id' => 1, 'text' => 'Apa tujuan utama diversifikasi investasi?', 'correct_option' => 2, 'options' => [
@@ -119,39 +119,37 @@ MD,
                 'category' => 'konsep_dasar',
                 'order' => 3,
                 'content' => <<<'MD'
-## Risiko vs Return: Nggak Ada Makan Siang Gratis 🎯
+## Risiko vs Return: Prinsip Dasar di Setiap Instrumen
 
-Ini mungkin konsep paling fundamental di dunia investasi — dan yang paling sering disalahpahami.
+Hubungan antara risiko dan imbal hasil adalah konsep paling fundamental di dunia investasi, sekaligus yang paling sering disalahpahami pemula.
 
 ### Aturan Dasarnya
 
-**Semakin tinggi potensi return, semakin tinggi risikonya.** Titik. Nggak ada pengecualian.
+**Semakin tinggi potensi imbal hasil, semakin tinggi pula risiko fluktuasinya.** Tidak ada pengecualian terhadap aturan ini.
 
-- **Deposito**: Return ~3-5% per tahun. Risiko? Hampir nol (dijamin LPS sampai Rp2 miliar).
-- **Obligasi/Surat Utang**: Return ~6-9% per tahun. Risiko menengah — bisa turun kalau suku bunga naik.
-- **Saham**: Return historis ~10-15% per tahun (rata-rata jangka panjang). Tapi bisa turun 30-50% dalam setahun di tahun buruk.
+- **Deposito:** Kisaran imbal hasil 3-5% per tahun dengan risiko sangat rendah (dijamin LPS sampai Rp2 miliar sesuai ketentuan).
+- **Obligasi / Surat Utang:** Kisaran imbal hasil 6-9% per tahun dengan risiko menengah, karena harga pasarnya bisa turun saat suku bunga naik.
+- **Saham:** Rata-rata historis jangka panjang sekitar 10-15% per tahun, namun dalam satu tahun buruk nilainya bisa terkoreksi 30-50%.
 
-### "Risiko" Itu Apa Sih Sebenarnya?
+### Tiga Jenis Risiko yang Sering Terjadi
 
-Risiko di investasi bukan cuma "rugi". Ada beberapa jenis:
+1. **Risiko pasar:** Nilai investasi turun karena sentimen atau kondisi ekonomi secara umum.
+2. **Risiko inflasi:** Imbal hasil lebih kecil dari laju inflasi sehingga daya beli uang tetap menyusut.
+3. **Risiko likuiditas:** Aset sulit dicairkan dengan cepat ketika kamu membutuhkan uang tunai.
 
-1. **Risiko pasar** — nilai investasi turun karena kondisi pasar secara umum
-2. **Risiko inflasi** — return lo lebih kecil dari inflasi, jadi duit lo sebenarnya "menyusut"
-3. **Risiko likuiditas** — susah jual investasi lo saat butuh uang cepat
+### Kaitan dengan Profil Risiko
 
-### Kenapa Ini Penting buat Lo?
+**Profil risikomu menentukan batas nyaman alokasi aset.** Jika kamu belum siap melihat nilai portofolio turun 20%, jangan menempatkan mayoritas dana di instrumen saham.
 
-Karena **profil risiko lo menentukan alokasi aset yang tepat**. Kalau lo nggak siap lihat portofolio turun 20%, jangan taruh mayoritas duit di saham — sesederhana itu.
+### Cara Pandang yang Sehat
 
-### Mindset yang Benar ✅
+- Imbal hasil tinggi adalah **kompensasi** atas risiko yang kamu tanggung, bukan bonus gratis.
+- Tidak ada investasi yang pasti untung tinggi tanpa risiko. Tawaran seperti itu adalah tanda bahaya penipuan.
+- Tujuannya bukan menghapus seluruh risiko, melainkan **memahami dan menyesuaikannya** dengan kesiapan finansialmu.
 
-- Return tinggi itu **kompensasi** atas risiko yang lo tanggung, bukan "bonus gratis"
-- Nggak ada investasi yang "pasti untung, risiko rendah" — kalau ada yang janji itu, itu red flag 🚩
-- Kunci bukan menghindari risiko, tapi **memahami dan mengelolanya** sesuai kemampuan lo
+### Cek Mandiri
 
-### Quick Check 🤔
-
-Tanya diri lo: "Kalau besok portofolio gue turun 20%, apakah gue bisa tidur nyenyak?" Kalau jawabannya nggak — lo mungkin perlu alokasi yang lebih konservatif.
+Tanyakan pada diri sendiri: jika besok portofoliomu turun 20%, apakah kamu tetap bisa beraktivitas dengan tenang? Jika belum, alokasi yang lebih konservatif adalah pilihan yang lebih bijak.
 MD,
                 'quiz' => [
                     ['id' => 1, 'text' => 'Manakah pernyataan yang benar tentang risiko dan return?', 'correct_option' => 1, 'options' => [
@@ -167,7 +165,7 @@ MD,
                     ['id' => 3, 'text' => 'Kalau ada orang menawarkan investasi "pasti untung, risiko nol", apa yang harus lo lakukan?', 'correct_option' => 3, 'options' => [
                         ['label' => 'Langsung investasi sebanyak mungkin', 'value' => 1],
                         ['label' => 'Investasi sedikit dulu untuk coba', 'value' => 2],
-                        ['label' => 'Waspada — itu red flag, kemungkinan penipuan', 'value' => 3],
+                        ['label' => 'Waspada, itu tanda bahaya dan kemungkinan penipuan', 'value' => 3],
                     ]],
                     ['id' => 4, 'text' => 'Kenapa profil risiko penting dalam menentukan alokasi aset?', 'correct_option' => 2, 'options' => [
                         ['label' => 'Supaya bisa dapat return paling tinggi', 'value' => 1],
@@ -181,30 +179,30 @@ MD,
                 'category' => 'perencanaan',
                 'order' => 4,
                 'content' => <<<'MD'
-## Jangan Investasi Pakai Uang Makan Besok 🛡️
+## Jangan Investasi Menggunakan Uang Kebutuhan Besok
 
-Kesalahan paling sering pemula bukan salah pilih reksadana, tapi **investasi pakai uang dingin yang sebenarnya uang panas**.
+Kesalahan paling umum pemula bukan salah memilih produk reksadana, melainkan **berinvestasi dengan uang kebutuhan harian yang seharusnya tidak boleh berkurang**.
 
 ### Urutan Fondasi Keuangan
 
-1. **Cashflow Sehat** — pengeluaran bulanan terkontrol dan tidak lebih besar dari pemasukan.
-2. **Dana Darurat** — idealnya 3–6x pengeluaran bulanan untuk single, disimpan di instrumen cair (tabungan terpisah / reksadana pasar uang).
-3. **Baru Investasi** — gunakan uang dingin yang tidak dipakai dalam 1–5 tahun ke depan sesuai tujuan.
+1. **Cashflow Sehat:** Pengeluaran bulanan terkendali dan tidak melebihi pemasukan.
+2. **Dana Darurat:** Idealnya 3-6 kali pengeluaran bulanan untuk lajang, disimpan pada instrumen cair seperti tabungan terpisah atau reksadana pasar uang.
+3. **Mulai Investasi:** Gunakan uang dingin yang memang tidak dipakai dalam 1-5 tahun ke depan sesuai target keuangan.
 
-### Kenapa Dana Darurat Wajib Ada Dulu?
+### Mengapa Dana Darurat Harus Siap Lebih Dulu?
 
-Bayangkan pasar saham lagi turun 18% bulan ini, lalu tiba-tiba laptop kerja rusak dan harus beli baru. Kalau nggak punya dana darurat, lo terpaksa **cut loss di harga bawah**. Dana darurat melindungi investasi lo dari panic selling.
+Bayangkan pasar saham sedang turun 18% bulan ini, lalu laptop kerja rusak mendadak. Tanpa dana darurat, kamu terpaksa **menjual rugi di harga bawah**. Dana darurat melindungi investasimu dari keputusan jual panik.
 
-### Petakan Tujuan Investasi
+### Cocokkan Instrumen dengan Jangka Waktu
 
-- **Jangka pendek (< 1 tahun):** Pasar Uang
-- **Jangka menengah (1–3 tahun):** Dominan Obligasi + Pasar Uang
-- **Jangka panjang (3–5+ tahun):** Porsi Saham/Campuran lebih besar
+- **Jangka pendek (< 1 tahun):** Pasar Uang.
+- **Jangka menengah (1-3 tahun):** Dominan Obligasi ditambah Pasar Uang.
+- **Jangka panjang (3-5+ tahun):** Porsi Saham dan Campuran lebih besar.
 MD,
                 'quiz' => [
                     ['id' => 1, 'text' => 'Berapa idealnya besaran dana darurat dasar untuk anak muda lajang?', 'correct_option' => 2, 'options' => [
                         ['label' => '1 minggu gaji', 'value' => 1],
-                        ['label' => '3–6 kali pengeluaran bulanan', 'value' => 2],
+                        ['label' => '3-6 kali pengeluaran bulanan', 'value' => 2],
                         ['label' => 'Semua uang gaji langsung masuk saham', 'value' => 3],
                     ]],
                     ['id' => 2, 'text' => 'Apa risiko utama berinvestasi di saham tanpa memiliki dana darurat?', 'correct_option' => 1, 'options' => [
@@ -224,26 +222,26 @@ MD,
                 'category' => 'strategi',
                 'order' => 5,
                 'content' => <<<'MD'
-## Konsistensi Mengalahkan Tebak-Tebakan Market 📅
+## Konsistensi Mengalahkan Tebak-Tebakan Pasar
 
-Banyak pemula menunda investasi karena nunggu "harga paling bawah". Masalahnya, nggak ada yang tahu kapan titik terendah pasar terjadi.
+Banyak pemula menunda investasi karena menunggu harga paling bawah. Masalahnya, tidak ada satu pun yang tahu pasti kapan titik terendah pasar terjadi.
 
 ### Apa itu DCA (Dollar Cost Averaging)?
 
-DCA berarti lo menyetor **nominal yang sama secara rutin** (misalnya Rp500.000 tiap tanggal gajian), tanpa peduli pasar lagi naik atau turun.
+DCA berarti menyetor **nominal yang sama secara rutin** (misalnya Rp500.000 setiap tanggal gajian), tanpa bergantung pada kondisi pasar sedang naik atau turun.
 
-- Saat harga NAV turun → lo otomatis dapat **unit lebih banyak**.
-- Saat harga NAV naik → nilai portofolio lo ikut bertumbuh.
+- Saat harga NAV turun, setoran yang sama otomatis membeli **unit lebih banyak**.
+- Saat harga NAV naik, seluruh unit yang sudah terkumpul ikut bertumbuh nilainya.
 
-### Kapan Pakai Lump Sum?
+### Kapan Memakai Lump Sum?
 
-Lump sum (investasi sekaligus di awal) cocok saat lo memang sudah punya dana dingin menganggur dengan horizon jangka panjang, sedangkan DCA ideal buat gaji bulanan.
+Lump sum (menempatkan dana sekaligus di awal) lebih cocok saat kamu sudah memiliki dana dingin menganggur untuk jangka panjang, sedangkan DCA selaras dengan arus kas gaji bulanan.
 
 ### Keunggulan Psikologis DCA
 
-- Mengurangi stres menebak timing pasar (*market timing*)
-- Membangun kebiasaan disiplin tiap bulan
-- Bisa lo latih langsung lewat fitur **Top Up Virtual** di CuanCerdas!
+- Mengurangi beban mental menebak waktu masuk pasar (*market timing*).
+- Membentuk kebiasaan menabung dan berinvestasi rutin tiap bulan.
+- Bisa kamu latih langsung lewat menu **Top Up Virtual** di CuanCerdas.
 MD,
                 'quiz' => [
                     ['id' => 1, 'text' => 'Apa kelebihan utama strategi Dollar Cost Averaging (DCA) bagi pekerja/mahasiswa bergaji rutin?', 'correct_option' => 2, 'options' => [
@@ -268,22 +266,22 @@ MD,
                 'category' => 'konsep_dasar',
                 'order' => 6,
                 'content' => <<<'MD'
-## Cara Membaca NAV & Mendeteksi Red Flag Penipuan 🔍
+## Cara Membaca NAV dan Mendeteksi Tanda Penipuan
 
-Supaya nggak gampang terjebak iklan "cuan 10% seminggu tanpa risiko", lo wajib paham cara kerja nilai aset bersih (NAV) dan angka riil.
+Agar tidak mudah tergiur tawaran untung 10% seminggu tanpa risiko, kamu perlu memahami cara kerja nilai aset bersih (NAV) dan perbandingan imbal hasil riil terhadap inflasi.
 
 ### Apa itu NAV (Net Asset Value)?
 
 **NAV/NAB** adalah harga per unit penyertaan reksadana yang mencerminkan total nilai aset bersih portofolio dibagi jumlah unit beredar.
 
-- Kalau NAV naik dari `1.000` ke `1.080`, artinya nilai aset naik **+8%** (belum dipotong inflasi jika dibandingkan daya beli).
-- Di CuanCerdas, simulasi memakai data NAV historis riil pasar Indonesia (BI Rate untuk Pasar Uang, indeks Obligasi pemerintah, dan IHSG untuk Saham).
+- Jika NAV bergerak dari `1.000` ke `1.080`, artinya nilai aset tumbuh **+8%** sebelum memperhitungkan inflasi.
+- Di CuanCerdas, simulasi menggunakan data NAV historis pasar Indonesia (BI Rate untuk Pasar Uang, indeks Obligasi pemerintah, dan IHSG untuk Saham).
 
-### 3 Ciri Khas Investasi Bodong 🚩
+### Tiga Ciri Utama Investasi Bodong
 
-1. **Menjanjikan profit tetap sangat tinggi** tanpa risiko rugi.
-2. **Tidak ada izin resmi regulator** dan struktur bisnis tidak jelas (skema ponzi/member-get-member).
-3. **Mendesak transfer cepat** lewat FOMO atau testimoni mewah palsu.
+1. **Menjanjikan profit tetap sangat tinggi** tanpa kemungkinan rugi.
+2. **Tidak memiliki izin resmi regulator** dan memakai skema perekrutan berantai (ponzi / member-get-member).
+3. **Mendesak transfer cepat** dengan dalih kuota terbatas atau testimoni gaya hidup palsu.
 MD,
                 'quiz' => [
                     ['id' => 1, 'text' => 'Jika NAV sebuah instrumen bergerak dari 1.000 menjadi 1.150, berapa persentase pertumbuhannya?', 'correct_option' => 2, 'options' => [

@@ -32,8 +32,6 @@ class User extends Authenticatable
         ];
     }
 
-    // --- CuanCerdas relationships (contract from build prompt Phase 2) ---
-
     public function riskProfile(): HasOne
     {
         return $this->hasOne(RiskProfile::class)->latestOfMany();

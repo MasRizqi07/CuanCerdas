@@ -1,17 +1,8 @@
-/* --------------------------------------------------------------------------
-   Google Fonts: Plus Jakarta Sans (Display) & Inter (Body & Tabular Figures)
-   -------------------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
-
-/* Import Tailwind & Tokens */
 @import "./tokens.css";
 @import "tailwindcss";
 
 @variant dark (&:where(.dark, .dark *));
 
-/* --------------------------------------------------------------------------
-   Base Styles
-   -------------------------------------------------------------------------- */
 @layer base {
   html {
     overflow-x: clip;
@@ -19,46 +10,118 @@
   }
 
   body {
-    @apply font-sans bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+    @apply font-sans bg-slate-50 text-slate-900 antialiased;
     overflow-x: clip;
   }
 
   .dark body {
     @apply bg-dark-bg text-slate-100;
   }
+
+  /* Restore pointer cursor after Tailwind Preflight resets button cursor to default. */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+  }
+
+  .dark :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline-color: var(--color-primary-300);
+  }
 }
 
-/* --------------------------------------------------------------------------
-   Custom Surface & Semantic Utilities
-   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary-700);
+  color: var(--color-surface-white);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.heading-hero {
+  font-size: clamp(2.125rem, 1.45rem + 2.8vw, 3.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.heading-page {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Backdrop blur is intentionally restricted to overlay bars (header/modal) per design system. */
 .glass {
-  @apply bg-white/85 backdrop-blur-md border border-slate-200/80;
+  @apply bg-white/92 backdrop-blur-md border border-slate-200;
 }
+
 .dark .glass {
-  @apply bg-dark-surface/85 border-white/10;
+  @apply bg-dark-surface/92 border-white/10;
 }
 
+/* Solid elevated surfaces keep financial numbers legible in both light and dark modes. */
+.surface-card,
 .glass-card {
-  @apply bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.06)];
+  @apply bg-white border border-slate-200 shadow-[0_2px_8px_rgba(15,23,42,0.06)];
 }
+
+.dark .surface-card,
 .dark .glass-card {
-  @apply bg-dark-surface/95 border-white/10 shadow-[0_4px_16px_rgba(0,0,0,0.35)];
-}
-
-.shadow-glow-primary {
-  @apply shadow-[0_0_20px_rgba(99,102,241,0.35)];
-}
-
-.shadow-glow-accent {
-  @apply shadow-[0_0_20px_rgba(34,197,94,0.35)];
-}
-
-.shadow-glow-risk {
-  @apply shadow-[0_0_20px_rgba(239,68,68,0.35)];
+  @apply bg-dark-surface border-white/10 shadow-none;
 }
 
 .text-growth-positive {
-  @apply text-accent-600 dark:text-accent-400 font-bold;
+  @apply text-accent-700 dark:text-accent-400 font-bold;
 }
 
 .text-growth-negative {

@@ -8,9 +8,6 @@ use Livewire\Volt\Component;
 
 new #[Layout('layouts.guest')] class extends Component
 {
-    /**
-     * Send an email verification notification to the user.
-     */
     public function sendVerification(): void
     {
         if (Auth::user()->hasVerifiedEmail()) {
@@ -24,9 +21,6 @@ new #[Layout('layouts.guest')] class extends Component
         Session::flash('status', 'verification-link-sent');
     }
 
-    /**
-     * Log the current user out of the application.
-     */
     public function logout(Logout $logout): void
     {
         $logout();
@@ -36,13 +30,14 @@ new #[Layout('layouts.guest')] class extends Component
 }; ?>
 
 <div>
+    <h1 class="font-display text-xl font-extrabold text-slate-900 dark:text-white mb-3">Verifikasi Email</h1>
     <div class="mb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-        {{ __('Terima kasih telah mendaftar! Sebelum memulai, silakan verifikasi alamat emailmu melalui link yang telah kami kirimkan.') }}
+        {{ __('Terima kasih telah mendaftar. Sebelum memulai, silakan verifikasi alamat emailmu melalui tautan yang telah dikirimkan.') }}
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-semibold text-sm text-accent-600 dark:text-accent-400">
-            {{ __('Link verifikasi baru telah dikirim ke alamat email yang kamu daftarkan.') }}
+        <div role="status" class="mb-4 font-semibold text-sm text-accent-700 dark:text-accent-400">
+            {{ __('Tautan verifikasi baru telah dikirim ke alamat email yang kamu daftarkan.') }}
         </div>
     @endif
 
@@ -51,7 +46,7 @@ new #[Layout('layouts.guest')] class extends Component
             {{ __('Kirim Ulang Email') }}
         </x-primary-button>
 
-        <button wire:click="logout" type="button" class="underline text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 cursor-pointer">
+        <button wire:click="logout" type="button" class="inline-flex items-center min-h-[44px] px-2 underline text-sm text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-md">
             {{ __('Keluar') }}
         </button>
     </div>
